@@ -10,20 +10,38 @@ permalink: /about/
     {% endif %}
     <div>
       <h1>{{ site.author.name }}</h1>
-      <p class="lede">AI governance specialist, writing about agents and MCP.</p>
+      <p class="lede">Agentic identity, AI platforms and products. Writing about governing agents and MCP.</p>
     </div>
   </header>
 
   <div class="prose">
     <p>
-      My specialty is AI governance: the policies, controls and engineering practices
-      that let organisations deploy AI systems, and increasingly AI agents, with accountability.
+      I work on agentic identity and on AI platforms and products. My focus is the point where
+      large language models stop being a demo and become something an organisation has to
+      run, secure and answer for.
     </p>
     <p>
-      My current focus is agent and MCP governance. As agents gain access to tools, data and
-      other systems, questions of identity, authorization, auditability and oversight move from
-      theory to day-to-day engineering work. This site is where I write those ideas down in a
-      form practitioners can use.
+      That covers two connected problems. The first is productisation: turning LLM capabilities
+      into platforms and products that real teams can build on, with sensible defaults, clear
+      ownership and a path from prototype to production. The second is governance: once these
+      systems act on their own, calling tools, reading data and touching other systems, someone
+      has to be able to say who acted, with what authority, and what happened.
+    </p>
+
+    <h2>Where I specialise</h2>
+    <ul>
+      <li><strong>Agentic identity.</strong> How an agent proves who it is, how it acts on behalf of a person, and how a service tells the user, the agent and the application apart.</li>
+      <li><strong>AI platforms and products.</strong> The shared layers that let teams use LLMs safely: access to models and tools, policy, limits and observability.</li>
+      <li><strong>LLMs and productisation.</strong> Moving from a working prototype to a product with the reliability, cost control and accountability that production needs.</li>
+      <li><strong>Agent and MCP governance.</strong> Authorization, server catalogs, gateways and audit for agents that use tools through the Model Context Protocol.</li>
+    </ul>
+
+    <h2>Why I write this down</h2>
+    <p>
+      Most guidance on AI governance is written at policy level, and most engineering guidance
+      ignores governance. The useful material sits between them: which token carries which
+      identity, where a policy is enforced, what gets logged. I write essays that stay at that
+      level, cite their sources, and say plainly what is settled and what is still a draft.
     </p>
 
     <h2>What I write about</h2>

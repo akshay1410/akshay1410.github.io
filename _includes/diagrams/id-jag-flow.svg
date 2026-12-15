@@ -1,0 +1,34 @@
+<svg viewBox="0 0 900 470" role="img" aria-labelledby="ij-title ij-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ij-title">ID-JAG flow in four steps</title>
+<desc id="ij-desc">The client receives an identity assertion from the login system, exchanges it for an ID-JAG, presents the ID-JAG to the target authorization server to get an access token, and calls the MCP server with that token.</desc>
+<defs>
+<marker id="ij-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker>
+</defs>
+<line class="d-life" x1="110" y1="56" x2="110" y2="455"/>
+<line class="d-life" x1="340" y1="56" x2="340" y2="455"/>
+<line class="d-life" x1="590" y1="56" x2="590" y2="455"/>
+<line class="d-life" x1="820" y1="56" x2="820" y2="455"/>
+<rect class="d-box-accent" x="30" y="10" width="160" height="46" rx="8"/>
+<text class="d-strong" x="110" y="31" text-anchor="middle">Client</text><text class="d-muted" x="110" y="47" text-anchor="middle">the agent app</text>
+<rect class="d-box" x="260" y="10" width="160" height="46" rx="8"/>
+<text class="d-strong" x="340" y="31" text-anchor="middle">Login system</text><text class="d-muted" x="340" y="47" text-anchor="middle">identity provider</text>
+<rect class="d-box" x="510" y="10" width="160" height="46" rx="8"/>
+<text class="d-strong" x="590" y="31" text-anchor="middle">Server's auth</text><text class="d-muted" x="590" y="47" text-anchor="middle">authorization server</text>
+<rect class="d-box" x="740" y="10" width="160" height="46" rx="8"/>
+<text class="d-strong" x="820" y="31" text-anchor="middle">MCP server</text><text class="d-muted" x="820" y="47" text-anchor="middle">the tools</text>
+<line class="d-line-dash" x1="336" y1="100" x2="114" y2="100" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="90">1  Priya signs in once. Client gets her ID token</text>
+<line class="d-line" x1="114" y1="155" x2="336" y2="155" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="145">2  "Token for that server, please" (ID token + target)</text>
+<text class="d-muted" x="124" y="172">Login system checks company policy. It can say no here.</text>
+<line class="d-line-dash" x1="336" y1="200" x2="114" y2="200" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="192">ID-JAG: signed, short-lived approval</text>
+<line class="d-line" x1="114" y1="255" x2="586" y2="255" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="245">3  Present the ID-JAG (JWT bearer grant). No pop-up for Priya</text>
+<line class="d-line-dash" x1="586" y1="300" x2="114" y2="300" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="292">Access token for this server</text>
+<text class="d-muted" x="124" y="318">Server's auth still applies its own policy before issuing it.</text>
+<line class="d-line" x1="114" y1="375" x2="816" y2="375" marker-end="url(#ij-arrow)"/>
+<text class="d-text" x="124" y="365">4  Call the tool with the access token</text>
+<text class="d-muted" x="124" y="392">Server checks signature, audience and scope, then logs person, agent and service.</text>
+</svg>

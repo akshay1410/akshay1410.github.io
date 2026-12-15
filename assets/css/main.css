@@ -274,3 +274,21 @@ main > .wrap:last-child { padding-bottom: 5rem; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
   .about-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* Diagrams (inline SVG, themed by the page colours) */
+.diagram { margin: 2rem 0; }
+.diagram svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.diagram figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+.diagram .d-lane { fill: var(--surface); stroke: var(--rule); }
+.diagram .d-box { fill: var(--bg); stroke: var(--rule-strong); }
+.diagram .d-box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .d-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.diagram .d-line-dash { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.diagram .d-life { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.diagram .d-head { fill: var(--muted); }
+.diagram .d-text { fill: var(--text); font-size: 13px; }
+.diagram .d-strong { fill: var(--text); font-size: 14px; font-weight: 600; }
+.diagram .d-muted { fill: var(--muted); font-size: 12px; }
+.diagram .d-accent { fill: var(--accent); font-size: 13px; font-weight: 600; }
+.diagram .d-bad { fill: #a23b2a; font-size: 12px; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .diagram .d-bad { fill: #e08a78; } }

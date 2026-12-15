@@ -1,0 +1,36 @@
+<svg viewBox="0 0 760 390" role="img" aria-labelledby="td-title td-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="td-title">What the service sees under three designs</title>
+<desc id="td-desc">With a shared key the service sees only a service account. With a forwarded token it sees only the person. With a delegated token it sees the person, the agent and its own name as audience.</desc>
+<defs><marker id="td-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker></defs>
+<rect class="d-lane" x="5" y="5" width="750" height="115" rx="10"/>
+<text class="d-strong" x="24" y="30">1. Shared key or service account</text>
+<rect class="d-box" x="24" y="48" width="100" height="40" rx="8"/><text class="d-text" x="74" y="73" text-anchor="middle">Priya</text>
+<rect class="d-box" x="180" y="48" width="120" height="40" rx="8"/><text class="d-text" x="240" y="73" text-anchor="middle">Assistant</text>
+<rect class="d-box" x="356" y="48" width="100" height="40" rx="8"/><text class="d-text" x="406" y="73" text-anchor="middle">Tracker</text>
+<line class="d-line" x1="126" y1="68" x2="176" y2="68" marker-end="url(#td-arrow)"/>
+<line class="d-line" x1="302" y1="68" x2="352" y2="68" marker-end="url(#td-arrow)"/>
+<text class="d-muted" x="500" y="48">Tracker sees</text>
+<text class="d-text" x="500" y="68">svc-ai-assistant</text>
+<text class="d-bad" x="500" y="90">The person is lost</text>
+<rect class="d-lane" x="5" y="135" width="750" height="115" rx="10"/>
+<text class="d-strong" x="24" y="160">2. Forwarding the person's own token</text>
+<rect class="d-box" x="24" y="178" width="100" height="40" rx="8"/><text class="d-text" x="74" y="203" text-anchor="middle">Priya</text>
+<rect class="d-box" x="180" y="178" width="120" height="40" rx="8"/><text class="d-text" x="240" y="203" text-anchor="middle">Assistant</text>
+<rect class="d-box" x="356" y="178" width="100" height="40" rx="8"/><text class="d-text" x="406" y="203" text-anchor="middle">Tracker</text>
+<line class="d-line" x1="126" y1="198" x2="176" y2="198" marker-end="url(#td-arrow)"/>
+<line class="d-line" x1="302" y1="198" x2="352" y2="198" marker-end="url(#td-arrow)"/>
+<text class="d-muted" x="500" y="178">Tracker sees</text>
+<text class="d-text" x="500" y="198">priya</text>
+<text class="d-bad" x="500" y="220">The agent is lost, and the token is reusable elsewhere</text>
+<rect class="d-lane" x="5" y="265" width="750" height="120" rx="10" style="stroke: var(--accent); stroke-width: 1.5"/>
+<text class="d-accent" x="24" y="290">3. A delegated token, issued for this tracker only</text>
+<rect class="d-box" x="24" y="308" width="100" height="40" rx="8"/><text class="d-text" x="74" y="333" text-anchor="middle">Priya</text>
+<rect class="d-box-accent" x="180" y="308" width="120" height="40" rx="8"/><text class="d-text" x="240" y="333" text-anchor="middle">Assistant</text>
+<rect class="d-box" x="356" y="308" width="100" height="40" rx="8"/><text class="d-text" x="406" y="333" text-anchor="middle">Tracker</text>
+<line class="d-line" x1="126" y1="328" x2="176" y2="328" marker-end="url(#td-arrow)"/>
+<line class="d-line" x1="302" y1="328" x2="352" y2="328" marker-end="url(#td-arrow)"/>
+<text class="d-muted" x="500" y="308">Tracker sees</text>
+<text class="d-text" x="500" y="328">person: priya</text>
+<text class="d-text" x="500" y="346">agent: incident-summariser</text>
+<text class="d-accent" x="500" y="368">audience: this tracker only</text>
+</svg>
