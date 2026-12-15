@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="nav" aria-label="Primary">
+      {% for item in site.nav %}
+        {% assign current = '' %}
+        {% if page.url contains item.url %}{% assign current = ' aria-current="page"' %}{% endif %}
+        <a href="{{ item.url | relative_url }}"{{ current }}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
