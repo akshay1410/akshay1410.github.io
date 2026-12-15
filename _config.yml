@@ -24,7 +24,7 @@ image: /assets/images/og-default.png
 
 # View counter. Sign up at goatcounter.com and put your site code here, e.g. "akshay1410".
 # Also enable "Allow adding visitor counts on your website" in its settings. Empty disables it.
-goatcounter: ""
+goatcounter: "akshay1410"
 
 # Comments and reactions via giscus (GitHub Discussions). Enable Discussions on the repo,
 # install the giscus app, then copy category_id from https://giscus.app. Empty disables it.
