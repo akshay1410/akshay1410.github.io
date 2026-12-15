@@ -1,4 +1,6 @@
-{% if site.giscus.repo_id != blank and site.giscus.category_id != blank %}
+{% assign gid = site.giscus.category_id | strip %}
+{% assign grid = site.giscus.repo_id | strip %}
+{% if gid.size > 0 and grid.size > 0 %}
 <section class="comments" aria-labelledby="comments-title">
   <h2 class="section-title" id="comments-title">Comments</h2>
   <p class="muted small">Sign in with GitHub to comment or react. Discussion is hosted in this site's GitHub repository.</p>
