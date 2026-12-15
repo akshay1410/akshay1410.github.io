@@ -1,9 +1,18 @@
 - slug: agent-governance
   title: Agent governance
-  description: Identity, delegation, least privilege and human oversight for autonomous agents.
+  description: Delegation, least privilege and human oversight for autonomous agents.
+- slug: agent-identity
+  title: Agent identity
+  description: Who is acting. On-behalf-of delegation, token exchange, ID-JAG and enterprise-managed authorization.
 - slug: mcp-governance
   title: MCP governance
-  description: Authorization, server catalogs and gateway patterns for agent tool access.
+  description: Authorization, server catalogs and controls for agent tool access.
+- slug: gateways
+  title: Gateways and policy
+  description: Agent and MCP gateways such as AgentCore Gateway, agentgateway and ContextForge, with Cedar policies, rate limits and OAuth 2.1.
+- slug: hosting
+  title: Hosting agents
+  description: Running agents on managed platforms such as Amazon Bedrock AgentCore, and what the platform does and does not govern.
 - slug: auditability
   title: Auditability
   description: Traceability from user intent to tool call, and evidence that stands up to review.

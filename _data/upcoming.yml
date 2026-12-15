@@ -1,15 +1,18 @@
-- title: Why agents break traditional governance
-  topic: agent-governance
-  summary: Policies written for people and applications assume a human in the loop. Agents remove that assumption.
-- title: MCP in plain language, and the governance gap
+- title: Gateways for agents and MCP, compared
+  topic: gateways
+  summary: What AgentCore Gateway, agentgateway and ContextForge each put between an agent and its tools, and what stays your job.
+- title: Cedar for agent tool calls
+  topic: gateways
+  summary: Writing authorization policy that is evaluated at the call, with examples for tools and users.
+- title: Rate limits and budgets for agents
+  topic: gateways
+  summary: Why per-user request limits are not enough once an agent can loop.
+- title: Hosting agents on Bedrock AgentCore
+  topic: hosting
+  summary: Which identity and policy controls the runtime provides and which you still design.
+- title: OAuth 2.1 for MCP, without the folklore
   topic: mcp-governance
-  summary: What the Model Context Protocol standardises, and what it deliberately leaves to you.
-- title: Agent identity, or who is really acting
-  topic: agent-governance
-  summary: A tool call has a user, an agent and a service behind it. Most logs record only one of them.
-- title: Least privilege for agents
-  topic: mcp-governance
-  summary: Scoping tool access per task instead of per agent.
+  summary: What the MCP specification requires of clients and servers, and common mistakes.
 - title: What to record for every agent action
   topic: auditability
   summary: The minimum evidence needed to reconstruct and defend an outcome.
