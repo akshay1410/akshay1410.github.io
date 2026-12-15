@@ -11,6 +11,7 @@ body_class: is-post
       <p class="meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
         <span aria-hidden="true">&middot;</span> {{ minutes }} min read
+        {% if site.goatcounter != blank %}<span class="views" id="views" hidden><span aria-hidden="true">&middot;</span> <span id="views-count"></span> views</span>{% endif %}
       </p>
       <h1>{{ page.title }}</h1>
       {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
@@ -40,8 +41,12 @@ body_class: is-post
     <footer class="post-foot post-col">
       <div class="share">
         <a class="btn btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}" rel="noopener">Share on LinkedIn</a>
+        <button class="btn btn-secondary" type="button" id="copy-link" data-url="{{ page.url | absolute_url }}">Copy link</button>
+        <a class="btn btn-secondary" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ page.url | absolute_url | uri_escape }}">Email</a>
         <a class="btn btn-secondary" href="{{ site.linkedin_url }}" rel="noopener">Follow {{ site.author.name }}</a>
       </div>
+
+      {% include comments.html %}
 
       {% assign first_topic = page.topics | first %}
       {% if first_topic %}

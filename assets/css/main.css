@@ -275,6 +275,10 @@ main > .wrap:last-child { padding-bottom: 5rem; }
   .about-head { flex-direction: column; align-items: flex-start; }
 }
 
+/* Comments */
+.comments { margin-top: 2.5rem; }
+.comments .giscus { margin-top: 1rem; }
+
 /* Diagrams (inline SVG, themed by the page colours) */
 .diagram { margin: 2rem 0; }
 .diagram svg { display: block; width: 100%; height: auto; font-family: var(--sans); }

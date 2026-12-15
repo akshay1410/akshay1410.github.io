@@ -3,6 +3,7 @@ layout: post
 title: "The agent made the call. Whose name is on it?"
 summary: "When an AI agent uses a tool, three parties are involved and most systems record only one. How to carry all three, step by step, and the part the standards have not settled yet."
 topics: [agent-identity, mcp-governance]
+image: /assets/images/og-post.png
 takeaways:
   - Every agent tool call involves a person, an agent and a service. A log that names only one of them cannot say who did what.
   - Sharing one API key hides the person. Forwarding the person's token hides the agent. A delegated token carries both.
@@ -32,8 +33,6 @@ Terms used below: an **identity provider** (IdP) is the company login system, su
 
 Traditional access control collapses these into one. A script runs as a service account, the service sees the account, and the person is a line in a ticket. With a human-driven application that was tolerable, because the human clicked the button. With an agent, the person never saw the call.
 
-Two failure modes follow. If the agent uses its own broad credential, the service cannot tell whose authority is being exercised, so least privilege per user is lost. If the agent forwards the user's own token, the service sees the person but not the agent, and the token may be accepted by servers it was never meant for.
-
 ## Three ways to wire it, and what each one loses
 
 Back to Priya's assistant calling the incident tracker. There are three common designs.
@@ -47,7 +46,7 @@ Back to Priya's assistant calling the incident tracker. There are three common d
 
 **2. Forwarding Priya's own token.** The assistant passes along the token Priya received when she logged in. The tracker sees Priya, and her permissions apply. But it cannot tell Priya clicking a button from an agent acting for her, and the same token may now work at other services it was never meant for. The agent is lost, and the token is too widely usable.
 
-**3. A delegated token.** The login system issues a new, short-lived token just for this tracker. It says whose authority is being used and who is using it. An illustrative example, with made-up values:
+**3. A delegated token.** A trusted issuer creates a new, short-lived token just for this tracker. It says whose authority is being used and who is using it. An illustrative example, with made-up values:
 
 ```json
 {
@@ -60,13 +59,13 @@ Back to Priya's assistant calling the incident tracker. There are three common d
 }
 ```
 
-`sub` is the person, `aud` is the one service the token works for, and `act` is the agent. The tracker can now check Priya's rights, confirm the token was meant for it, and log both names. This is the shape RFC 8693 defines, described in the next section.
+`sub` is the person, `aud` is the one service the token works for, and `act` is the agent. The tracker can now check Priya's rights, confirm the token was meant for it, and log both names. The `sub` and `act` shape is what RFC 8693 defines, described in the next section. Which system issues the token depends on the flow. In the ID-JAG flow below, the tracker's own authorization server issues it. The ID-JAG draft does not yet say how `act` gets filled in, which is the gap discussed later.
 
 ## The standard fix: delegated tokens
 
 OAuth 2.0 Token Exchange ([RFC 8693](https://www.rfc-editor.org/rfc/rfc8693)) distinguishes two things it calls impersonation and delegation. In impersonation, the new token makes the acting party indistinguishable from the user. In delegation, the acting party stays identifiable: the token carries the user as its subject and names the actor separately in an `act` claim.
 
-That is the precise meaning of what product documentation often calls "on behalf of" (OBO). The word is also used for vendor-specific flows, so it is worth asking which one is meant. The standard version gives a service the thing it needs: a subject and an actor, both in the token and both signed by someone it trusts.
+The closest standard idea to what product documentation calls "on behalf of" (OBO) is delegation. Be careful with the term, because some vendors use OBO for their own flows that differ in detail, so check which one is meant. The standard version gives a service what it needs: a subject and an actor, both in the token and both signed by someone it trusts.
 
 ## Making a token work for one server only
 
@@ -114,7 +113,12 @@ This is the practical sequence I would follow. It combines the standards above a
 2. **Have the agent obtain a token per server.** It asks the login system for a token for one named MCP server (the `resource`), carrying the person's login and the agent's identity. With ID-JAG and Enterprise-Managed Authorization, the login system applies company policy at this step and can say no.
 3. **Make the server check three things:** the signature, that the audience is itself, and that the scopes cover the tool being called.
 4. **Apply the person's permissions, not the agent's.** The agent's own rights should only ever narrow what the person can do.
-5. **Log the triple on every call:** person (`sub`), agent (`act`) and service (`aud`), plus the tool name and a request ID.
+5. **Log the triple on every call:** person (`sub`), agent (`act`) and service (`aud`), plus the tool name and a request ID. For Priya's call, one log line could look like this:
+
+   ```json
+   {"person": "priya", "agent": "incident-summariser", "service": "tracker-mcp", "tool": "list_incidents", "request_id": "7f3a"}
+   ```
+
 6. **Keep tokens short-lived,** minutes rather than days, so that revoking someone at the login system takes effect quickly.
 
 ## Questions to ask of any design
@@ -123,16 +127,14 @@ These are my own conclusions from the sources above and from working on agent id
 
 - **Is the person proven or merely named?** A requester name supplied in a request body or header is a claim by the caller. Only a signed token makes it evidence.
 - **Is the agent distinguishable from the application?** If two agents run under one client ID, no log can tell them apart.
-- **Is the token bound to one server?** Check the audience on the token the server actually receives, and check the server rejects tokens issued for others.
-- **Is the lifetime short and renewal cheap?** A long-lived shared key is the opposite of a five-minute grant.
+- **Does anything pass a token through?** Gateways and proxies are the usual place where one slips in. The server should only ever accept tokens issued for itself.
 - **Can the identity provider say no, and does it keep a record?** The draft recommends that identity providers record the audience, resource, scope and client of each exchange. That record is audit evidence you get without building it.
-- **Does anything pass a token through?** Gateways and proxies are the usual place where one slips in.
 
 ## What I would do first
 
 Settle the identity model before choosing gateways or writing policy, because every later control keys off it. Write down, for one real tool call, which identifier stands for the user, the agent and the service, where each is signed, and where each appears in the log. If any of the three is missing, that is the first gap to close.
 
-The next posts in this series look at gateways in front of MCP servers, policy languages such as Cedar, and rate limiting.
+The next posts in this series look at gateways in front of MCP servers, policy languages such as Cedar, and rate limiting. If you have wired agent identity through a real system, I would like to hear which part was hardest. Reply on LinkedIn or in the comments below.
 
 ## Sources
 
@@ -144,4 +146,4 @@ The next posts in this series look at gateways in front of MCP servers, policy l
 - Model Context Protocol, Authorization (draft specification): <https://modelcontextprotocol.io/specification/draft/basic/authorization>
 - Model Context Protocol, Enterprise-Managed Authorization extension: <https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization>
 
-All quotations are paraphrased. Specifications were read on 15 December 2026, and drafts change, so check the current revision before relying on any detail here.
+The text is my own explanation, with nothing copied from these sources. Specifications were read on 15 December 2026, and drafts change, so check the current revision before relying on any detail here.

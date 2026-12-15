@@ -19,6 +19,21 @@ author:
 linkedin_url: "https://www.linkedin.com/in/akshay-kumar-61953b9a/"
 github_url: "https://github.com/akshay1410"
 
+# Default social preview image (1200x630), used by link previews
+image: /assets/images/og-default.png
+
+# View counter. Sign up at goatcounter.com and put your site code here, e.g. "akshay1410".
+# Also enable "Allow adding visitor counts on your website" in its settings. Empty disables it.
+goatcounter: ""
+
+# Comments and reactions via giscus (GitHub Discussions). Enable Discussions on the repo,
+# install the giscus app, then copy category_id from https://giscus.app. Empty disables it.
+giscus:
+  repo: akshay1410/akshay1410.github.io
+  repo_id: "R_kgDOWUVtWw"
+  category: Announcements
+  category_id: ""
+
 nav:
   - title: Writing
     url: /writing/

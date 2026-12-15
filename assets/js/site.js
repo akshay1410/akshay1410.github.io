@@ -46,6 +46,52 @@
     });
   }
 
+  // Post page: copy link, view count, giscus theme sync
+  var copyBtn = document.getElementById('copy-link');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = copyBtn.getAttribute('data-url');
+      var done = function () {
+        var old = copyBtn.textContent;
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () { copyBtn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
+      } else {
+        window.prompt('Copy this link', url);
+      }
+    });
+  }
+
+  var views = document.getElementById('views');
+  var gc = document.querySelector('script[data-goatcounter]');
+  if (views && gc && window.fetch) {
+    var endpoint = gc.getAttribute('data-goatcounter').replace(/\/count$/, '');
+    var path = location.pathname.replace(/\/$/, '') || '/';
+    // Wait a moment so the visit that just loaded the page is counted first
+    setTimeout(function () {
+      fetch(endpoint + '/counter/' + encodeURIComponent(path) + '.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.count) {
+            document.getElementById('views-count').textContent = d.count;
+            views.hidden = false;
+          }
+        })
+        .catch(function () {});
+    }, 1500);
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var frame = document.querySelector('iframe.giscus-frame');
+      if (!frame) return;
+      var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+    });
+  }
+
   // Post page: heading anchors, table of contents, reading progress
   var body = document.getElementById('post-body');
   if (body) {

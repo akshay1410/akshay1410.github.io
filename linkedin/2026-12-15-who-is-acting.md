@@ -1,17 +1,21 @@
-An agent reads a ticket, queries a database and posts to a channel.
+POST
 
-Who did that? The person who asked, the agent that decided, or the service account the call ran under.
+When an AI agent calls a tool, three parties are involved: the person, the agent and the service.
 
-Most logs record one of the three.
+Most logs record only the last one, something like svc-ai-assistant.
 
-What the standards say:
-- RFC 8693 already separates the user (sub) from the acting party (act).
-- MCP requires tokens bound to one server (RFC 8707 resource) and forbids token passthrough.
-- ID-JAG (IETF draft) lets the company IdP decide which client reaches which MCP server, with no per-server consent screens.
-- The gap: the draft defines no processing for the actor. Telling agents apart is still your design decision.
+I wrote a short guide, with diagrams, on how to carry all three through a call:
+- a shared key hides the person
+- forwarding the user's token hides the agent
+- delegated tokens (RFC 8693) and ID-JAG keep both
+- the gap: the draft does not yet say how to tell individual agents apart
 
-One check to run: for one real tool call, write down which identifier stands for the user, the agent and the service, where each is signed, and where each appears in the log.
+Sources are cited and drafts are labelled as drafts.
 
-Full essay with sources: https://akshay1410.github.io/writing/2026/12/who-is-acting-user-agent-service/
+Whose name is on your agent's tool calls?
 
-#AIGovernance #MCP #OAuth #AgentSecurity
+#AIGovernance #MCP #AgentSecurity
+
+FIRST COMMENT
+
+Full essay: https://akshay1410.github.io/writing/2026/12/who-is-acting-user-agent-service/

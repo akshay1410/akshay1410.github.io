@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f8f7f3"/>
+<rect x="0" y="0" width="16" height="630" fill="#0f5c63"/>
+<text x="80" y="110" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#0f5c63" letter-spacing="3">AGENT IDENTITY  /  MCP GOVERNANCE</text>
+<text x="80" y="275" font-family="Georgia, serif" font-size="84" font-weight="700" fill="#17191c">The agent made the call.</text>
+<text x="80" y="375" font-family="Georgia, serif" font-size="84" font-weight="700" fill="#0f5c63">Whose name is on it?</text>
+<text x="80" y="450" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#565d66">Person, agent and service: how to carry all three through a tool call.</text>
+<line x1="80" y1="520" x2="1120" y2="520" stroke="#cdc8b9" stroke-width="2"/>
+<text x="80" y="575" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#17191c">Akshay Kumar</text>
+<text x="1120" y="575" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#565d66" text-anchor="end">akshay1410.github.io</text>
+</svg>
