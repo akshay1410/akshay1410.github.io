@@ -68,7 +68,8 @@
   var gc = document.querySelector('script[data-goatcounter]');
   if (views && gc && window.fetch) {
     var endpoint = gc.getAttribute('data-goatcounter').replace(/\/count$/, '');
-    var path = location.pathname || '/';
+    // GoatCounter stores paths without the trailing slash
+    var path = location.pathname.replace(/\/$/, '') || '/';
     // Wait a moment so the visit that just loaded the page is counted first
     setTimeout(function () {
       fetch(endpoint + '/counter/' + encodeURIComponent(path) + '.json')
