@@ -11,7 +11,7 @@ body_class: is-post
       <p class="meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
         <span aria-hidden="true">&middot;</span> {{ minutes }} min read
-        {% assign gc = site.goatcounter | strip %}{% if gc.size > 0 %}<span class="views" id="views" hidden><span aria-hidden="true">&middot;</span> <span id="views-count"></span> views</span>{% endif %}
+        {% assign gc = site.goatcounter | strip %}{% if gc.size > 0 %}<span class="views" id="views" hidden><span aria-hidden="true">&middot;</span> <span id="views-count"></span></span>{% endif %}
       </p>
       <h1>{{ page.title }}</h1>
       {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
@@ -63,7 +63,7 @@ body_class: is-post
         {% endif %}
       {% endif %}
 
-      <p class="back"><a href="{{ '/writing/' | relative_url }}">&larr; All writing</a></p>
+      <p class="back"><a href="{{ '/writing/' | relative_url }}">&larr; All articles</a></p>
     </footer>
   </article>
 </div>

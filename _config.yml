@@ -35,7 +35,7 @@ giscus:
   category_id: ""
 
 nav:
-  - title: Writing
+  - title: Articles
     url: /writing/
   - title: Topics
     url: /topics/

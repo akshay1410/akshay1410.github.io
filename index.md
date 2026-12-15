@@ -11,7 +11,7 @@ layout: default
       This is where I write the reasoning down.
     </p>
     <div class="actions">
-      <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">Read the writing</a>
+      <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">Read the articles</a>
       <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">The framework</a>
     </div>
   </div>
@@ -23,8 +23,8 @@ layout: default
 
 <section class="wrap section">
   <div class="section-head">
-    <h2>Writing</h2>
-    <a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>
+    <h2>Articles</h2>
+    <a href="{{ '/writing/' | relative_url }}">All articles &rarr;</a>
   </div>
 
   {% if site.posts.size > 0 %}
@@ -45,7 +45,7 @@ layout: default
     </ul>
     {% endif %}
   {% else %}
-    <p class="muted">First essays are in preparation. Planned:</p>
+    <p class="muted">First articles are in preparation. Planned:</p>
     <ol class="plan">
       {% for item in site.data.upcoming limit:3 %}
       <li>

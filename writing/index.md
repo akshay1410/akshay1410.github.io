@@ -1,18 +1,18 @@
 ---
 layout: default
-title: Writing
+title: Articles
 permalink: /writing/
 ---
 <div class="wrap wrap-mid">
   <header class="page-header">
-    <h1>Writing</h1>
-    <p class="lede">Essays on governing AI agents and the infrastructure they depend on.</p>
+    <h1>Articles</h1>
+    <p class="lede">Articles on governing AI agents and the infrastructure they depend on.</p>
   </header>
 
   {% if site.posts.size > 0 %}
   <div class="filters" id="filters">
-    <label class="sr-only" for="post-search">Search writing</label>
-    <input id="post-search" class="search" type="search" placeholder="Search writing" autocomplete="off">
+    <label class="sr-only" for="post-search">Search articles</label>
+    <input id="post-search" class="search" type="search" placeholder="Search articles" autocomplete="off">
     <div class="filter-chips" role="group" aria-label="Filter by topic">
       <button type="button" class="chip is-active" data-topic="all">All</button>
       {% for t in site.data.topics %}
@@ -33,10 +33,10 @@ permalink: /writing/
     </li>
     {% endfor %}
   </ul>
-  <p class="muted" id="no-results" hidden>No essays match.</p>
+  <p class="muted" id="no-results" hidden>No articles match.</p>
 
   {% else %}
-  <p class="muted">The first essays are in preparation. Planned:</p>
+  <p class="muted">The first articles are in preparation. Planned:</p>
   <ol class="plan">
     {% for item in site.data.upcoming %}
     {% assign tp = site.data.topics | where: "slug", item.topic | first %}

@@ -13,7 +13,7 @@
     });
   }
 
-  // Writing page: search and topic filter
+  // Articles page: search and topic filter
   var list = document.getElementById('post-list');
   if (list) {
     var items = Array.prototype.slice.call(list.querySelectorAll('.post-item'));
@@ -72,11 +72,11 @@
     var path = location.pathname.replace(/\/$/, '') || '/';
     // Wait a moment so the visit that just loaded the page is counted first
     setTimeout(function () {
-      fetch(endpoint + '/counter/' + encodeURIComponent(path) + '.json')
+      fetch(endpoint + '/counter/' + encodeURIComponent(path) + '.json?start=2020-01-01')
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (d && d.count) {
-            document.getElementById('views-count').textContent = d.count;
+            document.getElementById('views-count').textContent = d.count + (d.count === '1' ? ' view' : ' views');
             views.hidden = false;
           }
         })
