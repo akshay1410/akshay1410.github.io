@@ -1,0 +1,15 @@
+- slug: agent-governance
+  title: Agent governance
+  description: Identity, delegation, least privilege and human oversight for autonomous agents.
+- slug: mcp-governance
+  title: MCP governance
+  description: Authorization, server catalogs and gateway patterns for agent tool access.
+- slug: auditability
+  title: Auditability
+  description: Traceability from user intent to tool call, and evidence that stands up to review.
+- slug: agent-security
+  title: Agent security
+  description: Prompt injection, tool poisoning, confused-deputy flows and what guardrails can do.
+- slug: standards
+  title: Standards and regulation
+  description: Mapping technical controls to the EU AI Act, NIST AI RMF and ISO/IEC 42001.

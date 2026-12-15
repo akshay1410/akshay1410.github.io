@@ -1,8 +1,9 @@
 title: Akshay Kumar
-tagline: AI Governance
-description: Essays on AI governance, with a focus on agent and MCP governance.
+tagline: AI governance
+description: Essays on governing AI agents and the tools they use, with a focus on agent and MCP governance.
 url: "https://akshay1410.github.io"
 baseurl: ""
+lang: en
 
 plugins:
   - jekyll-feed
@@ -12,6 +13,8 @@ permalink: /writing/:year/:month/:title/
 
 author:
   name: Akshay Kumar
+  # Put a portrait at assets/images/akshay.jpg and uncomment to show it on the About page
+  # photo: /assets/images/akshay.jpg
 
 linkedin_url: "https://www.linkedin.com/in/akshay-kumar-61953b9a/"
 github_url: "https://github.com/akshay1410"
@@ -19,8 +22,10 @@ github_url: "https://github.com/akshay1410"
 nav:
   - title: Writing
     url: /writing/
-  - title: Focus areas
-    url: /focus/
+  - title: Topics
+    url: /topics/
+  - title: Framework
+    url: /framework/
   - title: About
     url: /about/
 

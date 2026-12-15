@@ -1,52 +1,87 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <p class="eyebrow">AI Governance</p>
-  <h1>Governing agents and the tools they use.</h1>
-  <p class="lede">
-    I work on AI governance, with a focus on how autonomous agents and the
-    Model Context Protocol (MCP) can be controlled, audited and trusted in
-    real organisations.
-  </p>
-  <div class="hero-links">
-    <a href="{{ '/writing/' | relative_url }}">Read the writing</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
-    <a href="{{ site.linkedin_url }}">LinkedIn</a>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker">AI governance</p>
+    <h1>Governing AI agents and the tools they use.</h1>
+    <p class="lede">
+      I work on how autonomous agents and the Model Context Protocol (MCP)
+      can be controlled, audited and trusted inside real organisations.
+      This is where I write the reasoning down.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">Read the writing</a>
+      <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">The framework</a>
+    </div>
   </div>
+  <figure class="hero-figure">
+    {% include control-plane.html %}
+    <figcaption>A governance layer between agents and the tools they call.</figcaption>
+  </figure>
 </section>
 
-<h2 class="section-title">Focus areas</h2>
-<div class="focus-grid">
-  <div class="focus-item">
-    <h3>Agent governance</h3>
-    <p>Identity, delegation, least privilege and human oversight for autonomous agents.</p>
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Writing</h2>
+    <a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a>
   </div>
-  <div class="focus-item">
-    <h3>MCP governance</h3>
-    <p>Authorization, server catalogs and gateway patterns for agent tool access.</p>
-  </div>
-  <div class="focus-item">
-    <h3>Auditability</h3>
-    <p>Traceability from user intent to tool call, and evidence that stands up to review.</p>
-  </div>
-  <div class="focus-item">
-    <h3>Standards and regulation</h3>
-    <p>Mapping technical controls to the EU AI Act, NIST AI RMF and ISO/IEC 42001.</p>
-  </div>
-</div>
 
-<h2 class="section-title">Recent writing</h2>
-{% if site.posts.size > 0 %}
-<ul class="post-list">
-  {% for post in site.posts limit:5 %}
-  <li class="post-item">
-    <p class="eyebrow">{{ post.date | date: "%-d %B %Y" }}</p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
-  </li>
-  {% endfor %}
-</ul>
-{% else %}
-<p class="empty">The first essays are in preparation.</p>
-{% endif %}
+  {% if site.posts.size > 0 %}
+    {% assign lead = site.posts | first %}
+    <article class="feature">
+      <p class="meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%-d %B %Y" }}</time></p>
+      <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
+      {% if lead.summary %}<p>{{ lead.summary }}</p>{% endif %}
+    </article>
+    {% if site.posts.size > 1 %}
+    <ul class="post-list">
+      {% for post in site.posts offset:1 limit:4 %}
+      <li class="post-item">
+        <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% else %}
+    <p class="muted">First essays are in preparation. Planned:</p>
+    <ol class="plan">
+      {% for item in site.data.upcoming limit:3 %}
+      <li>
+        <span class="plan-title">{{ item.title }}</span>
+        <span class="plan-sum">{{ item.summary }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Topics</h2>
+    <a href="{{ '/topics/' | relative_url }}">All topics &rarr;</a>
+  </div>
+  <ul class="topic-rows">
+    {% for t in site.data.topics %}
+    <li>
+      <a class="topic-name" href="{{ '/topics/' | relative_url }}#{{ t.slug }}">{{ t.title }}</a>
+      <span class="topic-desc">{{ t.description }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="wrap section">
+  <div class="callout">
+    <div>
+      <h2>A working model</h2>
+      <p>
+        Five questions that every agent deployment should be able to answer:
+        who is acting, what may it do, which rules apply, when does a human
+        step in, and what evidence remains.
+      </p>
+    </div>
+    <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">Read the framework</a>
+  </div>
+</section>

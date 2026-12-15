@@ -7,12 +7,29 @@ Personal site hosted on GitHub Pages (Jekyll, custom theme in `_layouts/`, `_inc
 | Path | Purpose |
 |------|---------|
 | `index.md` | Home page |
-| `about/`, `focus/`, `writing/` | About, focus areas, writing index |
-| `_posts/` | Published posts, named `YYYY-MM-DD-title.md` (front matter: `layout: post`, `title`, `summary`) |
+| `writing/`, `topics/`, `framework/`, `about/` | Section pages |
+| `_posts/` | Posts, named `YYYY-MM-DD-title.md` |
 | `_drafts/` | Unpublished drafts |
+| `_data/topics.yml` | Topic list (drives filters, topic page, post chips) |
+| `_data/upcoming.yml` | Planned posts shown until real posts exist |
+| `_layouts/`, `_includes/` | Templates; `_includes/control-plane.html` is the diagram |
+| `assets/css/main.css`, `assets/js/site.js` | Styles and small scripts (theme, filter, TOC) |
 | `analysis/` | Private content plan (excluded from site) |
 | `linkedin/` | LinkedIn versions of posts (excluded from site) |
-| `assets/images/` | Images |
+
+Post front matter:
+
+```
+---
+layout: post
+title: "Title"
+summary: "One or two sentences."
+topics: [agent-governance]
+takeaways:
+  - Key point one
+  - Key point two
+---
+```
 
 ## Publish
 

@@ -1,10 +1,25 @@
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. Views are my own.</p>
-    <p>
-      <a href="{{ site.linkedin_url }}">LinkedIn</a>
-      <a href="{{ site.github_url }}">GitHub</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </p>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">{{ site.title }}</p>
+      <p class="footer-blurb">{{ site.description }}</p>
+    </div>
+    <div>
+      <p class="footer-head">Follow</p>
+      <ul>
+        <li><a href="{{ site.linkedin_url }}" rel="me noopener">LinkedIn</a></li>
+        <li><a href="{{ site.github_url }}" rel="me noopener">GitHub</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Site</p>
+      <ul>
+        {% for item in site.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. Views are my own and do not represent any employer.</p>
   </div>
 </footer>

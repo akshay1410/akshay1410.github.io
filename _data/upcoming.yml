@@ -1,0 +1,15 @@
+- title: Why agents break traditional governance
+  topic: agent-governance
+  summary: Policies written for people and applications assume a human in the loop. Agents remove that assumption.
+- title: MCP in plain language, and the governance gap
+  topic: mcp-governance
+  summary: What the Model Context Protocol standardises, and what it deliberately leaves to you.
+- title: Agent identity, or who is really acting
+  topic: agent-governance
+  summary: A tool call has a user, an agent and a service behind it. Most logs record only one of them.
+- title: Least privilege for agents
+  topic: mcp-governance
+  summary: Scoping tool access per task instead of per agent.
+- title: What to record for every agent action
+  topic: auditability
+  summary: The minimum evidence needed to reconstruct and defend an outcome.
