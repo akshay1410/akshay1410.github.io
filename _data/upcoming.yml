@@ -10,10 +10,6 @@
   topic: gateways
   phase: 2
   summary: Limiting steps, tokens, spend and call rate, and where each limit can be enforced.
-- title: What to record for every agent action
-  topic: auditability
-  phase: 2
-  summary: The fields that let you reconstruct a decision, and how to log them without storing what you should not.
 - title: OAuth 2.1 for MCP, without the folklore
   topic: mcp-governance
   phase: 2

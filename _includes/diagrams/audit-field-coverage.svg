@@ -1,0 +1,23 @@
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="afc-title afc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="afc-title">What standard telemetry covers and what you add</title>
+<desc id="afc-desc">Four groups of audit fields. Who: the OpenTelemetry tool span names the agent and the conversation, and you add the person, the client and the delegation chain. What: the span has the tool name, the call identifier and optionally the arguments, and you add the target resource and a risk class. Decision: the span has nothing, so you add the rule, its version, the effect and any approver. Outcome: the span has the error type, optional result and timing, and you add confirmation of the side effect and a reference to stored content.</desc>
+<text class="d-muted" x="24" y="20">Group</text>
+<text class="d-muted" x="190" y="20">In the OpenTelemetry tool span</text>
+<text class="d-muted" x="480" y="20">You add</text>
+<rect class="d-lane" x="5" y="30" width="750" height="68" rx="8"/>
+<text class="d-strong" x="24" y="58">Who</text><text class="d-muted" x="24" y="78">Who asked</text>
+<text class="d-text" x="190" y="58">Agent name</text><text class="d-text" x="190" y="78">Conversation identifier</text>
+<text class="d-text" x="480" y="58">Person, client application</text><text class="d-text" x="480" y="78">Delegation chain</text>
+<rect class="d-lane" x="5" y="106" width="750" height="68" rx="8"/>
+<text class="d-strong" x="24" y="134">What</text><text class="d-muted" x="24" y="154">What was asked</text>
+<text class="d-text" x="190" y="134">Tool name, call identifier</text><text class="d-text" x="190" y="154">Arguments (opt-in)</text>
+<text class="d-text" x="480" y="134">Target resource</text><text class="d-text" x="480" y="154">Risk class of the action</text>
+<rect class="d-box-accent" x="5" y="182" width="750" height="68" rx="8"/>
+<text class="d-strong" x="24" y="210">Decision</text><text class="d-muted" x="24" y="230">Why it was allowed</text>
+<text class="d-muted" x="190" y="210">No attribute for this</text>
+<text class="d-text" x="480" y="210">Rule and version, allow or deny</text><text class="d-text" x="480" y="230">Approver and time of approval</text>
+<rect class="d-lane" x="5" y="258" width="750" height="68" rx="8"/>
+<text class="d-strong" x="24" y="286">Outcome</text><text class="d-muted" x="24" y="306">What happened</text>
+<text class="d-text" x="190" y="286">Error type, timing</text><text class="d-text" x="190" y="306">Result (opt-in)</text>
+<text class="d-text" x="480" y="286">Confirmation of the side effect</text><text class="d-text" x="480" y="306">Reference to stored content</text>
+</svg>

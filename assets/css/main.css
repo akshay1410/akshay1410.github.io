@@ -189,7 +189,7 @@ main > .wrap:last-child { padding-bottom: 5rem; }
 .prose code { font-family: var(--mono); font-size: 0.84em; background: var(--surface-2); border-radius: 4px; padding: 0.12em 0.4em; }
 .prose pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.3rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.6; margin: 0 0 1.5rem; }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
-.prose table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.92rem; margin: 0 0 1.6rem; }
+.prose table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.92rem; margin: 0 0 1.6rem; }
 .prose th, .prose td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--muted); }
 
@@ -321,3 +321,59 @@ main > .wrap:last-child { padding-bottom: 5rem; }
 .diagram .d-accent { fill: var(--accent); font-size: 13px; font-weight: 600; }
 .diagram .d-bad { fill: #a23b2a; font-size: 12px; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .diagram .d-bad { fill: #e08a78; } }
+
+/* Refinements */
+.byline { display: flex; align-items: center; gap: 0.8rem; margin: 0 0 1.6rem; font-family: var(--sans); font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
+.byline strong { color: var(--text); font-weight: 600; }
+.byline-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule-strong); }
+
+.hero-figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem 1.5rem 1rem; box-shadow: 0 1px 2px rgb(20 24 28 / 0.04), 0 12px 32px -16px rgb(20 24 28 / 0.18); }
+
+.section { padding-top: 4rem; }
+.section-head h2 { font-size: 1.7rem; }
+
+.card-grid { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: 1rem; }
+.card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.2rem 1.3rem 1.3rem; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.card:hover, .card:focus-within { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgb(20 24 28 / 0.28); }
+.card-num { font-family: var(--sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.card-title { font-size: 1.15rem; font-weight: 600; line-height: 1.3; color: var(--text); text-decoration: none; }
+.card-title::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.card-title:hover { color: var(--accent); }
+.card-sum { font-size: 0.98rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+.feature { max-width: none; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; }
+.feature h3 { font-size: 1.75rem; }
+.feature .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.tag { font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.15rem 0.6rem; }
+
+.topic-rows li { transition: background 0.15s; }
+.topic-rows li:hover .topic-name { color: var(--accent); }
+
+.btn { transition: background 0.15s, border-color 0.15s, color 0.15s; }
+
+.about-head { gap: 2rem; }
+.about-head .portrait { width: 144px; height: 144px; flex-shrink: 0; box-shadow: 0 8px 24px -12px rgb(20 24 28 / 0.35); }
+.role { font-family: var(--sans); font-size: 0.95rem; font-weight: 500; color: var(--accent); margin: 0.35rem 0 0; }
+.about-head .lede { margin-top: 0.75rem; }
+@media (max-width: 40rem) { .about-head .portrait { width: 112px; height: 112px; } }
+
+.footer-role { margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--accent); }
+
+.post-head .lede { max-width: 38rem; }
+.brief { border-left: 3px solid var(--accent); }
+.series-nav a { transition: border-color 0.15s, transform 0.15s; }
+.series-nav a:hover { transform: translateY(-1px); }
+.post-item { transition: background 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .series-nav a, .btn { transition: none; }
+  .card:hover, .card:focus-within, .series-nav a:hover { transform: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .hero-figure { box-shadow: none; }
+  .card:hover, .card:focus-within { box-shadow: none; }
+}
+@media (max-width: 40rem) {
+  .feature { padding: 1.4rem 1.25rem; }
+  .hero-figure { padding: 1rem 1rem 0.75rem; }
+}

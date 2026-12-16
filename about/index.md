@@ -6,17 +6,18 @@ permalink: /about/
 <div class="wrap wrap-narrow">
   <header class="page-header about-head">
     {% if site.author.photo %}
-    <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="120" height="120">
+    <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="144" height="144">
     {% endif %}
     <div>
       <h1>{{ site.author.name }}</h1>
+      <p class="role">{{ site.author.role }}</p>
       <p class="lede">Agentic identity, AI platforms and products. Writing about governing agents and MCP.</p>
     </div>
   </header>
 
   <div class="prose">
     <p>
-      I work on agentic identity and on AI platforms and products. My focus is the point where
+      I am a Principal Engineer working on agentic identity and on AI platforms and products. My focus is the point where
       large language models stop being a demo and become something an organisation has to
       run, secure and answer for.
     </p>

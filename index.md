@@ -3,7 +3,10 @@ layout: default
 ---
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="kicker">AI governance</p>
+    <p class="byline">
+      {% if site.author.photo %}<img class="byline-photo" src="{{ site.author.photo | relative_url }}" alt="" width="44" height="44">{% endif %}
+      <span><strong>{{ site.author.name }}</strong><br>{{ site.author.role }}</span>
+    </p>
     <h1>Governing AI agents and the tools they use.</h1>
     <p class="lede">
       I work on how autonomous agents and the Model Context Protocol (MCP)
@@ -29,9 +32,13 @@ layout: default
     <a href="{{ '/start/' | relative_url }}">Reading path &rarr;</a>
   </div>
   <p class="muted">{{ site.data.series.foundations.description }}</p>
-  <ol class="start-list compact">
+  <ol class="card-grid">
     {% for post in foundations %}
-    <li><a class="start-title" href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    <li class="card">
+      <span class="card-num">{% if post.series_order < 10 %}0{% endif %}{{ post.series_order }}</span>
+      <a class="card-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="card-sum">{{ post.summary }}</span>
+    </li>
     {% endfor %}
   </ol>
 </section>
@@ -47,7 +54,7 @@ layout: default
   {% if latest.size > 0 %}
     {% assign lead = latest | first %}
     <article class="feature">
-      <p class="meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%-d %B %Y" }}</time></p>
+      <p class="meta"><span class="tag">Latest</span> <time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%-d %B %Y" }}</time> <span aria-hidden="true">&middot;</span> {{ lead.content | strip_html | number_of_words | divided_by: 220 | plus: 1 }} min read</p>
       <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
       {% if lead.summary %}<p>{{ lead.summary }}</p>{% endif %}
     </article>
