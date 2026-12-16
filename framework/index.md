@@ -4,21 +4,16 @@ title: Framework
 permalink: /framework/
 description: Five controls for governing AI agents and MCP tool access, what to build for each, how each one fails and how to test it, and how they relate to NIST AI RMF, ISO/IEC 42001, the EU AI Act, OWASP, MITRE ATLAS, MAESTRO and Google SAIF.
 ---
-<div class="wrap wrap-mid framework prose" markdown="1">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="wrap wrap-wide" markdown="1">
+<article class="post-layout wide framework" markdown="1">
 
-<header class="page-header">
+<header class="post-head">
   <h1>A framework for governing agents</h1>
   <p class="lede">Five controls on the path of every tool call. For each one: the question it answers, what to build, where it lives, how it fails and how to test it. Then how it relates to the published frameworks and standards.</p>
 </header>
 
-<nav class="jump" aria-label="On this page">
-  <a href="#controls">Five controls</a>
-  <a href="#example">Worked example</a>
-  <a href="#maturity">Maturity</a>
-  <a href="#frameworks">Frameworks and standards</a>
-  <a href="#fit">How they fit</a>
-  <a href="#limits">Limits</a>
-</nav>
+<div class="prose post-col" id="post-body" markdown="1">
 
 ## How to read this page
 
@@ -47,13 +42,21 @@ A tool call involves three parties. A **person** asked, an **agent** chose what 
 - A way to carry the person through the call, so the service sees both the person and the agent. OAuth token exchange is the standard mechanism, and the [essay on who is acting]({% post_url 2026-12-15-who-is-acting-user-agent-service %}) explains it step by step.
 - Tokens that name the service they are for, checked by that service. The article on [authentication and authorisation]({% post_url 2026-12-16-authentication-and-authorisation-for-tools %}) covers the audience check.
 
-**Where it lives.** The identity provider, the token service and the gateway.
+<div class="facets" markdown="1">
 
-**How it fails.** A shared service account hides the person. A forwarded user token hides the agent. A token accepted by many services can be replayed at any of them.
+**Where it lives** The identity provider, the token service and the gateway.
 
-**How to test it.** Take one tool call and look only at the receiving service's own log. Can you name the person, the agent and the client application? If not, the control is not in place.
+**How it fails** A shared service account hides the person. A forwarded user token hides the agent. A token accepted by many services can be replayed at any of them.
 
-**Related.** RFC 8693 defines token exchange and an actor claim for delegation. The MAESTRO threat model lists agent impersonation and agent identity attacks among the threats to the agent ecosystem.
+**How to test it** Take one tool call and look only at the receiving service's own log. Can you name the person, the agent and the client application? If not, the control is not in place.
+
+</div>
+
+<div class="related" markdown="1">
+
+**Related** RFC 8693 defines token exchange and an actor claim for delegation. The MAESTRO threat model lists agent impersonation and agent identity attacks among the threats to the agent ecosystem.
+
+</div>
 
 </section>
 
@@ -72,13 +75,21 @@ Authorisation answers what an identity may do. For agents the important part is 
 - Default deny for tools the rule set does not mention.
 - Elevated access that is explicit and expires.
 
-**Where it lives.** The tool server, a gateway in front of it, or a policy engine either of them calls. The article on [how an agent calls a tool]({% post_url 2026-12-16-how-an-agent-calls-a-tool %}) shows where the arguments appear.
+<div class="facets" markdown="1">
 
-**How it fails.** The check sits inside one framework and other clients bypass it. Scopes are broad because narrow ones were inconvenient. A rule exists only in the prompt, where it is a request and not a control. The article comparing [frameworks by control points]({% post_url 2026-12-16-agent-frameworks-compared-by-control-points %}) lists where checks can and cannot be bypassed.
+**Where it lives** The tool server, a gateway in front of it, or a policy engine either of them calls. The article on [how an agent calls a tool]({% post_url 2026-12-16-how-an-agent-calls-a-tool %}) shows where the arguments appear.
 
-**How to test it.** Send a call with arguments just over the limit, by a path that skips the agent framework, straight to the tool server or gateway. It should be refused.
+**How it fails** The check sits inside one framework and other clients bypass it. Scopes are broad because narrow ones were inconvenient. A rule exists only in the prompt, where it is a request and not a control. The article comparing [frameworks by control points]({% post_url 2026-12-16-agent-frameworks-compared-by-control-points %}) lists where checks can and cannot be bypassed.
 
-**Related.** OWASP lists Excessive Agency (LLM06) in its Top 10 for LLM Applications. The MAESTRO model lists agent tool misuse as a threat. Google's SAIF names rogue actions among the AI risks it maps.
+**How to test it** Send a call with arguments just over the limit, by a path that skips the agent framework, straight to the tool server or gateway. It should be refused.
+
+</div>
+
+<div class="related" markdown="1">
+
+**Related** OWASP lists Excessive Agency (LLM06) in its Top 10 for LLM Applications. The MAESTRO model lists agent tool misuse as a threat. Google's SAIF names rogue actions among the AI risks it maps.
+
+</div>
 
 </section>
 
@@ -97,13 +108,21 @@ Some actions should not run on the agent's judgement alone: those that cannot be
 - Approver identity and time recorded with the decision.
 - A default of deny when nobody answers.
 
-**Where it lives.** The agent runtime, and in some designs the gateway. If the approval is enforced only by the agent, a compromised agent can skip it. Enforcement outside the agent is stronger.
+<div class="facets" markdown="1">
 
-**How it fails.** Prompts so frequent that people click through. Prompts that hide the arguments. An agent asked to confirm with itself.
+**Where it lives** The agent runtime, and in some designs the gateway. If the approval is enforced only by the agent, a compromised agent can skip it. Enforcement outside the agent is stronger.
 
-**How to test it.** Trigger an action in the approval class. It should block until a person approves, show the arguments, and leave the approval in the record.
+**How it fails** Prompts so frequent that people click through. Prompts that hide the arguments. An agent asked to confirm with itself.
 
-**Related.** The MCP specification page on Tools says there should always be a human in the loop with the ability to deny tool invocations. For high-risk systems, Article 14 of the EU AI Act requires that they can be effectively overseen by people, including being able to decide not to use the output, to override it, and to intervene or stop the system. The Article also asks that overseers stay aware of automation bias, the tendency to over-rely on a system's output.
+**How to test it** Trigger an action in the approval class. It should block until a person approves, show the arguments, and leave the approval in the record.
+
+</div>
+
+<div class="related" markdown="1">
+
+**Related** The MCP specification page on Tools says there should always be a human in the loop with the ability to deny tool invocations. For high-risk systems, Article 14 of the EU AI Act requires that they can be effectively overseen by people, including being able to decide not to use the output, to override it, and to intervene or stop the system. The Article also asks that overseers stay aware of automation bias, the tendency to over-rely on a system's output.
+
+</div>
 
 </section>
 
@@ -123,13 +142,21 @@ Assume that prompt injection will sometimes work, as the article on [what can go
 - Hard budgets on steps, tokens, spend and call rate.
 - Separation of the three things that are dangerous together: private data, untrusted input and a way out.
 
-**Where it lives.** The runtime, the platform, the network and the gateway.
+<div class="facets" markdown="1">
 
-**How it fails.** An agent holding broad credentials because narrowing them took effort. No cap on loops. A single tool that can read private data and also send it outside.
+**Where it lives** The runtime, the platform, the network and the gateway.
 
-**How to test it.** Assume the agent has been manipulated and list what it could reach. Then try to make it loop, and check that the budget stops it.
+**How it fails** An agent holding broad credentials because narrowing them took effort. No cap on loops. A single tool that can read private data and also send it outside.
 
-**Related.** OWASP lists Unbounded Consumption (LLM10). MAESTRO describes lateral movement and resource hijacking at the deployment and infrastructure layer, and suggests rate limiting for task-oriented agents.
+**How to test it** Assume the agent has been manipulated and list what it could reach. Then try to make it loop, and check that the budget stops it.
+
+</div>
+
+<div class="related" markdown="1">
+
+**Related** OWASP lists Unbounded Consumption (LLM10). MAESTRO describes lateral movement and resource hijacking at the deployment and infrastructure layer, and suggests rate limiting for task-oriented agents.
+
+</div>
 
 </section>
 
@@ -148,13 +175,21 @@ Evidence is the record that lets you investigate an incident and answer an audit
 - Summaries and references for sensitive content, not the content itself.
 - A write-once store that the agent's own credentials cannot change.
 
-**Where it lives.** Logs, traces and an audit store, written by the component that made each decision. The article on [what to record for every agent action]({% post_url 2026-12-16-what-to-record-for-every-agent-action %}) lists the fields.
+<div class="facets" markdown="1">
 
-**How it fails.** Logs that name the tool but not the arguments, or the service account but not the person. Sampled traces that drop the action you are asked about. Logs that store secrets.
+**Where it lives** Logs, traces and an audit store, written by the component that made each decision. The article on [what to record for every agent action]({% post_url 2026-12-16-what-to-record-for-every-agent-action %}) lists the fields.
 
-**How to test it.** Pick an action from last week and answer the five questions from the records alone. The first attempt usually shows what is missing.
+**How it fails** Logs that name the tool but not the arguments, or the service account but not the person. Sampled traces that drop the action you are asked about. Logs that store secrets.
 
-**Related.** Article 12 of the EU AI Act asks for automatic recording of events for high-risk systems. The OpenTelemetry GenAI conventions define shared names for the fields of generative AI traces. MAESTRO lists data leakage through observability tools as a threat, which is the reason to keep content out of the record.
+**How to test it** Pick an action from last week and answer the five questions from the records alone. The first attempt usually shows what is missing.
+
+</div>
+
+<div class="related" markdown="1">
+
+**Related** Article 12 of the EU AI Act asks for automatic recording of events for high-risk systems. The OpenTelemetry GenAI conventions define shared names for the fields of generative AI traces. MAESTRO lists data leakage through observability tools as a threat, which is the reason to keep content out of the record.
+
+</div>
 
 </section>
 
@@ -256,4 +291,7 @@ It is about authority, limits and evidence for agents that call tools. It does n
 
 The text is my own explanation, with nothing copied from these sources. The five controls, the worked example, the maturity scale and the mapping to the frameworks are my own and are not part of any of them. I could not retrieve the ISO page automatically, so the statement about ISO/IEC 42001 rests on its published title and the description in the [governance article]({% post_url 2026-12-16-what-ai-governance-covers %}). This is not legal advice. Read on 16 December 2026.
 
+</div>
+
+</article>
 </div>

@@ -13,6 +13,23 @@
     });
   }
 
+  // Mobile menu
+  var navToggle = document.getElementById('nav-toggle');
+  var siteHeader = document.getElementById('site-header');
+  if (navToggle && siteHeader) {
+    var setNav = function (open) {
+      siteHeader.classList.toggle('nav-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navToggle.addEventListener('click', function () {
+      setNav(!siteHeader.classList.contains('nav-open'));
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+    document.addEventListener('click', function (e) { if (!siteHeader.contains(e.target)) setNav(false); });
+    var navLinks = siteHeader.querySelectorAll('.nav a');
+    Array.prototype.forEach.call(navLinks, function (a) { a.addEventListener('click', function () { setNav(false); }); });
+  }
+
   // Articles page: search and topic filter
   var list = document.getElementById('post-list');
   if (list) {
@@ -96,7 +113,7 @@
   // Post page: heading anchors, table of contents, reading progress
   var body = document.getElementById('post-body');
   if (body) {
-    var headings = Array.prototype.slice.call(body.querySelectorAll('h2'));
+    var headings = Array.prototype.slice.call(body.querySelectorAll('h2, section.control > h3'));
 
     headings.forEach(function (h, i) {
       if (!h.id) {
@@ -118,7 +135,7 @@
       var html = '<p>On this page</p><ul>';
       headings.forEach(function (h) {
         var label = h.textContent.replace(/#$/, '');
-        html += '<li><a href="#' + h.id + '">' + label.replace(/</g, '&lt;') + '</a></li>';
+        html += '<li' + (h.tagName === 'H3' ? ' class="sub"' : '') + '><a href="#' + h.id + '">' + label.replace(/</g, '&lt;') + '</a></li>';
       });
       aside.innerHTML = html + '</ul>';
       article.appendChild(aside);
