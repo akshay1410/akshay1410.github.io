@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The control map: where governance actually sits"
-date: 2026-12-16 09:10:00 +0000
+date: 2026-12-16 00:10:00 +0000
 summary: "Five controls on the path of a tool call: identity, authorisation, human approval, containment and evidence. What each answers, where it lives, and a checklist to run on any agent."
 topics: [foundations, agent-governance, auditability]
 series: foundations

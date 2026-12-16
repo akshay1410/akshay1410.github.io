@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Authentication and authorisation for tools, in plain terms"
-date: 2026-12-16 09:08:00 +0000
+date: 2026-12-16 00:08:00 +0000
 summary: "Three checks sit behind every tool call: who is this, what may they do, and is this token meant for me. How OAuth answers them, and where agents make each one go wrong."
 topics: [foundations, agent-identity, mcp-governance]
 series: foundations

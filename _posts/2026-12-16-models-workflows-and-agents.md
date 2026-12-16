@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Models, workflows and agents: where the risk starts"
-date: 2026-12-16 09:03:00 +0000
+date: 2026-12-16 00:03:00 +0000
 summary: "A single model call, a fixed workflow and an agent are three different kinds of system. The difference is who decides the next step, and that is where governance risk begins."
 topics: [foundations, agent-governance]
 series: foundations

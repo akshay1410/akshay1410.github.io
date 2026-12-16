@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "What can go wrong with agents: a short threat overview"
-date: 2026-12-16 09:09:00 +0000
+date: 2026-12-16 00:09:00 +0000
 summary: "Prompt injection, excessive agency, poisoned tools, confused deputies and runaway loops. What each one means in plain terms, how they combine, and the first control for each."
 topics: [foundations, agent-security, agent-governance]
 series: foundations

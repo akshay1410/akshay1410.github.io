@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "What MCP is, and what it leaves to you"
-date: 2026-12-16 09:06:00 +0000
+date: 2026-12-16 00:06:00 +0000
 summary: "The Model Context Protocol standardises how an AI application finds and calls tools. It also leaves the hard governance questions, such as who may call what, to whoever implements it."
 topics: [foundations, mcp-governance]
 series: foundations

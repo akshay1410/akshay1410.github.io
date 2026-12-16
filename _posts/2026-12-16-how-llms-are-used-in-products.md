@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How language models are used in products"
-date: 2026-12-16 09:02:00 +0000
+date: 2026-12-16 00:02:00 +0000
 summary: "A language model is a function that predicts text. Everything else in an AI product, including memory, tools and rules, is built around it by the application. Why that matters for where controls can go."
 topics: [foundations, agent-governance]
 series: foundations
@@ -51,7 +51,7 @@ All of this is ordinary software. It can be tested, versioned and reviewed. That
 
 The most common mistake in AI products is writing a rule in the prompt and treating it as a control.
 
-A line such as "never reveal customer email addresses" in the system prompt is a request. The model will usually follow it. It might not, especially if other text in its context pushes the other way. OWASP lists this class of problem as prompt injection in its Top 10 for LLM applications, and lists system prompt leakage separately, with the warning that a prompt should not be relied on to hold secrets or enforce security.
+A line such as "never reveal customer email addresses" in the system prompt is a request. The model will usually follow it. It might not, especially if other text in its context pushes the other way. OWASP lists this class of problem as prompt injection in its Top 10 for LLM applications, and lists system prompt leakage separately, with the statement that the system prompt should not be considered a secret, nor used as a security control.
 
 A control is something outside the model that holds regardless of what the model says. For the email example, a control would be that the application never gives the model the email addresses unless the user is allowed to see them. If the model never receives them, it cannot reveal them.
 

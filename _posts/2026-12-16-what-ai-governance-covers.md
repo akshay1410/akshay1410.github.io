@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "What AI governance covers, and why agents change it"
-date: 2026-12-16 09:01:00 +0000
+date: 2026-12-16 00:01:00 +0000
 summary: "AI governance is the set of decisions, rules and evidence that say who may build and run AI systems, for what, and how you know. A plain map of its three layers, the main reference documents, and what changes when the system can act."
 topics: [foundations, agent-governance, standards]
 series: foundations

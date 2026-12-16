@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How agent frameworks differ, compared by where you can intervene"
-date: 2026-12-16 09:05:00 +0000
+date: 2026-12-16 00:05:00 +0000
 summary: "LangGraph, the OpenAI Agents SDK, the Claude Agent SDK and Google ADK all run an agent loop. For governance, the useful comparison is where each lets you check, approve or block, and where the gaps are."
 topics: [foundations, agent-governance, agent-security]
 series: foundations
@@ -36,7 +36,7 @@ Anthropic's guidance on building agents warns that frameworks add layers of abst
 | LangGraph | Code in the node or tool, with `interrupt()` for approval | `interrupt()` pauses the graph and resumes with a decision | Your own nodes |
 | OpenAI Agents SDK | Tool input guardrails on function tools | Separate human-in-the-loop approvals | Input and output guardrails |
 | Claude Agent SDK | Hooks, deny rules, ask rules, permission mode, allow rules, then `canUseTool` | `canUseTool` callback | Hooks |
-| Google ADK | `before_tool_callback` | Not covered here | `before_model_callback`, `after_tool_callback` |
+| Google ADK | `before_tool_callback` | Not examined here | `before_model_callback`, `after_tool_callback` |
 
 ### LangGraph
 

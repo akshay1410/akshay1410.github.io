@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Agent memory and context: what the model sees, keeps and leaks"
-date: 2026-12-16 09:07:00 +0000
+date: 2026-12-16 00:07:00 +0000
 summary: "A model remembers nothing between calls. What looks like memory is the application replaying history, storing notes or retrieving documents, and each of those has its own exposure."
 topics: [foundations, agent-governance, agent-security]
 series: foundations

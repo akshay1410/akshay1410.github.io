@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How an agent calls a tool"
-date: 2026-12-16 09:04:00 +0000
+date: 2026-12-16 00:04:00 +0000
 summary: "The model never runs a tool. It asks, and your code decides. One tool call followed step by step, with the exact point where policy can intercept it."
 topics: [foundations, agent-governance, agent-security]
 series: foundations
