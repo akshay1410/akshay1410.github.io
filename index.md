@@ -102,8 +102,8 @@ layout: default
       <h2>A working model</h2>
       <p>
         Five questions that every agent deployment should be able to answer:
-        who is acting, what may it do, which rules apply, when does a human
-        step in, and what evidence remains.
+        who is acting, may this call run, must a person confirm it, what can
+        it reach if it misbehaves, and what evidence remains.
       </p>
     </div>
     <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">Read the framework</a>
