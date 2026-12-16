@@ -320,6 +320,8 @@ figure.diagram { overflow-x: auto; }
 .footer-grid a:hover { color: var(--accent); text-decoration: underline; }
 .footer-base { padding-top: 1.25rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); font-size: 0.82rem; }
 .footer-base p { margin: 1.25rem 0 0; }
+.footer-base .page-views { margin-top: 0.4rem; }
+.footer-base .page-views::before { content: "This page: "; }
 
 /* Responsive */
 @media (max-width: 60rem) {

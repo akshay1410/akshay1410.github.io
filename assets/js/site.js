@@ -82,23 +82,30 @@
   }
 
   var views = document.getElementById('views');
+  var viewsLabel = document.getElementById('views-count');
+  if (!views) { views = document.getElementById('page-views'); viewsLabel = views; }
   var gc = document.querySelector('script[data-goatcounter]');
-  if (views && gc && window.fetch) {
+  if (views && viewsLabel && gc && window.fetch) {
     var endpoint = gc.getAttribute('data-goatcounter').replace(/\/count$/, '');
     // GoatCounter stores paths without the trailing slash
     var path = location.pathname.replace(/\/$/, '') || '/';
-    // Wait a moment so the visit that just loaded the page is counted first
-    setTimeout(function () {
+    var show = function (n) {
+      viewsLabel.textContent = n + (String(n) === '1' ? ' view' : ' views');
+      views.hidden = false;
+    };
+    var load = function (attempt) {
+      // GoatCounter answers 404 for a path with no recorded hits yet
       fetch(endpoint + '/counter/' + encodeURIComponent(path) + '.json?start=2020-01-01')
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) { return r.ok ? r.json() : (r.status === 404 ? { count: '0' } : null); })
         .then(function (d) {
-          if (d && d.count) {
-            document.getElementById('views-count').textContent = d.count + (d.count === '1' ? ' view' : ' views');
-            views.hidden = false;
-          }
+          if (!d) return;
+          if (d.count === '0' && attempt < 2) { setTimeout(function () { load(attempt + 1); }, 3000); return; }
+          show(d.count);
         })
         .catch(function () {});
-    }, 1500);
+    };
+    // Wait a moment so the visit that just loaded the page is counted first
+    setTimeout(function () { load(0); }, 1500);
   }
 
   if (toggle) {

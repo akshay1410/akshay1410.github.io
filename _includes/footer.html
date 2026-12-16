@@ -22,5 +22,6 @@
   </div>
   <div class="wrap footer-base">
     <p>&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}. Views are my own and do not represent any employer.</p>
+    {% assign gc = site.goatcounter | strip %}{% unless page.layout == 'post' or gc.size == 0 %}<p class="page-views" id="page-views" hidden></p>{% endunless %}
   </div>
 </footer>
