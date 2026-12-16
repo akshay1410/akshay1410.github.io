@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Models, workflows and agents: where the risk starts"
-permalink: /writing/2026/12/models-workflows-and-agents/
 date: 2026-12-16 00:03:00 +0000
 summary: "A single model call, a fixed workflow and an agent are three different kinds of system. The difference is who decides the next step, and that is where governance risk begins."
 topics: [foundations, agent-governance]
@@ -10,7 +9,7 @@ series_order: 3
 image: /assets/images/og-post.png
 takeaways:
   - The useful distinction is who decides the next step. In a workflow your code does. In an agent the model does.
-  - "Assistant" is a product word, not a technical category. Ask whether the system can act and who chooses its steps.
+  - The word assistant is a product word, not a technical category. Ask whether the system can act and who chooses its steps.
   - A fixed workflow can be reviewed in advance. An agent cannot, so you govern its boundaries instead of its path.
   - Choosing a workflow where a workflow is enough is itself a governance control, and often the cheapest one.
 ---
