@@ -82,7 +82,7 @@ Most AI products combine a few patterns, each with a different risk profile.
 - Validate model output before anything acts on it.
 - Log what was sent to the model and what came back, within your privacy limits, so a result can be explained later.
 
-The next article, [Models, workflows and agents]({% post_url 2026-12-16-models-workflows-and-agents %}), separates three kinds of system that are often called by the same name and carry very different risk.
+The next article, [Models, workflows and agents]({% post_url 2026-12-16-models-workflows-agents %}), separates three kinds of system that are often called by the same name and carry very different risk.
 
 ## Sources
 
