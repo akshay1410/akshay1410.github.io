@@ -21,11 +21,14 @@ permalink: /writing/
     </div>
   </div>
 
+  {% assign series_posts = site.posts | where_exp: "p", "p.series" | sort: "series_order" %}
+  {% assign other_posts = site.posts | where_exp: "p", "p.series == nil" %}
+  {% assign ordered_posts = series_posts | concat: other_posts %}
   <ul class="post-list" id="post-list">
-    {% for post in site.posts %}
+    {% for post in ordered_posts %}
     <li class="post-item" data-topics="{{ post.topics | join: ' ' }}" data-text="{{ post.title | append: ' ' | append: post.summary | downcase | escape }}">
       <p class="meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        {% if post.series %}<span class="meta-series">Foundations, part {{ post.series_order }}</span> <span aria-hidden="true">&middot;</span> {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
         <span aria-hidden="true">&middot;</span> {{ post.content | strip_html | number_of_words | divided_by: 220 | plus: 1 }} min read
       </p>
       <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>

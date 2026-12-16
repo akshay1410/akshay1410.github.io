@@ -134,7 +134,7 @@ These are my own conclusions from the sources above and from working on agent id
 
 Settle the identity model before choosing gateways or writing policy, because every later control keys off it. Write down, for one real tool call, which identifier stands for the user, the agent and the service, where each is signed, and where each appears in the log. If any of the three is missing, that is the first gap to close.
 
-The next posts in this series look at gateways in front of MCP servers, policy languages such as Cedar, and rate limiting. If you have wired agent identity through a real system, I would like to hear which part was hardest. Reply on LinkedIn.
+New to the terms in this essay? The [Start here]({{ '/start/' | relative_url }}) page lists ten short foundation articles that build up to it. The next deep posts look at gateways in front of MCP servers, policy languages such as Cedar, and rate limiting. If you have wired agent identity through a real system, I would like to hear which part was hardest. Reply on LinkedIn.
 
 ## Sources
 

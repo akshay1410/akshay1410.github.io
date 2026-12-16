@@ -1,0 +1,24 @@
+<svg viewBox="0 0 760 320" role="img" aria-labelledby="lt-title lt-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="lt-title">Three capabilities that combine into a data leak</title>
+<desc id="lt-desc">An agent with access to private data, exposure to untrusted content, and a way to send data out can be steered by hostile text to read the data and send it to an attacker. Removing or gating any one of the three closes that path.</desc>
+<defs>
+<marker id="lt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker>
+</defs>
+<rect class="d-box" x="5" y="20" width="230" height="78" rx="8"/>
+<text class="d-strong" x="120" y="52" text-anchor="middle">Private data</text>
+<text class="d-muted" x="120" y="74" text-anchor="middle">Mail, files, records, credentials</text>
+<rect class="d-box" x="265" y="20" width="230" height="78" rx="8"/>
+<text class="d-strong" x="380" y="52" text-anchor="middle">Untrusted content</text>
+<text class="d-muted" x="380" y="74" text-anchor="middle">Web pages, email, tool results</text>
+<rect class="d-box" x="525" y="20" width="230" height="78" rx="8"/>
+<text class="d-strong" x="640" y="52" text-anchor="middle">Way to send data out</text>
+<text class="d-muted" x="640" y="74" text-anchor="middle">Email, post, web request</text>
+<text class="d-strong" x="250" y="66" text-anchor="middle">+</text>
+<text class="d-strong" x="510" y="66" text-anchor="middle">+</text>
+<line class="d-line" x1="380" y1="104" x2="380" y2="146" marker-end="url(#lt-arrow)"/>
+<rect class="d-box-accent" x="5" y="150" width="750" height="64" rx="8"/>
+<text class="d-strong" x="380" y="178" text-anchor="middle">Hostile text can make the agent read private data and send it out</text>
+<text class="d-muted" x="380" y="198" text-anchor="middle">No bug is needed. Every capability works as designed.</text>
+<text class="d-accent" x="380" y="256" text-anchor="middle">Remove or gate any one of the three, and the path closes.</text>
+<text class="d-muted" x="380" y="290" text-anchor="middle">Framing: Simon Willison, "the lethal trifecta", June 2025.</text>
+</svg>

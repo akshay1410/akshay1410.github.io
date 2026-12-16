@@ -1,18 +1,32 @@
-- title: Gateways for agents and MCP, compared
+- title: Gateways compared, one rule four ways
   topic: gateways
-  summary: What AgentCore Gateway, agentgateway and ContextForge each put between an agent and its tools, and what stays your job.
-- title: Cedar for agent tool calls
+  phase: 2
+  summary: The same access rule written for AgentCore Gateway, agentgateway, ContextForge and in-process code, and what each one can and cannot enforce.
+- title: Writing rules for agent tool calls in Cedar
   topic: gateways
-  summary: Writing authorization policy that is evaluated at the call, with examples for tools and users.
+  phase: 2
+  summary: Principals, actions and resources for an agent, with a rule that looks at the arguments of the call.
 - title: Rate limits and budgets for agents
   topic: gateways
-  summary: Why per-user request limits are not enough once an agent can loop.
-- title: Hosting agents on Bedrock AgentCore
-  topic: hosting
-  summary: Which identity and policy controls the runtime provides and which you still design.
-- title: OAuth 2.1 for MCP, without the folklore
-  topic: mcp-governance
-  summary: What the MCP specification requires of clients and servers, and common mistakes.
+  phase: 2
+  summary: Limiting steps, tokens, spend and call rate, and where each limit can be enforced.
 - title: What to record for every agent action
   topic: auditability
-  summary: The minimum evidence needed to reconstruct and defend an outcome.
+  phase: 2
+  summary: The fields that let you reconstruct a decision, and how to log them without storing what you should not.
+- title: OAuth 2.1 for MCP, without the folklore
+  topic: mcp-governance
+  phase: 2
+  summary: What the MCP authorization specification requires, step by step, and where implementations commonly differ.
+- title: Hosting agents on Amazon Bedrock AgentCore
+  topic: hosting
+  phase: 3
+  summary: What a managed agent platform governs for you, and what stays your responsibility.
+- title: Containing an agent that has been manipulated
+  topic: agent-security
+  phase: 3
+  summary: Sandboxes, network limits and scoped credentials, and how to test that they hold.
+- title: Mapping agent controls to NIST AI RMF and ISO/IEC 42001
+  topic: standards
+  phase: 3
+  summary: Which technical controls produce evidence for which parts of the frameworks, at framing level.

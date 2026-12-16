@@ -1,0 +1,35 @@
+<svg viewBox="0 0 760 340" role="img" aria-labelledby="mc-title mc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="mc-title">MCP host, clients and servers</title>
+<desc id="mc-desc">An AI application, called the host, contains an agent loop and one MCP client per server. Two servers run as local processes and talk over stdio. One server is a remote service reached over Streamable HTTP. Every server exposes tools, resources and prompts.</desc>
+<defs>
+<marker id="mc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker>
+</defs>
+<rect class="d-lane" x="5" y="5" width="300" height="330" rx="8"/>
+<text class="d-strong" x="22" y="30">Host: the AI application</text>
+<rect class="d-box-accent" x="25" y="46" width="260" height="44" rx="8"/>
+<text class="d-strong" x="155" y="73" text-anchor="middle">Agent loop and model</text>
+<line class="d-line" x1="42" y1="90" x2="42" y2="276"/>
+<line class="d-line" x1="42" y1="140" x2="62" y2="140"/>
+<line class="d-line" x1="42" y1="208" x2="62" y2="208"/>
+<line class="d-line" x1="42" y1="276" x2="62" y2="276"/>
+<rect class="d-box" x="64" y="118" width="186" height="44" rx="8"/>
+<text class="d-strong" x="157" y="136" text-anchor="middle">MCP client 1</text><text class="d-muted" x="157" y="153" text-anchor="middle">one per server</text>
+<rect class="d-box" x="64" y="186" width="186" height="44" rx="8"/>
+<text class="d-strong" x="157" y="204" text-anchor="middle">MCP client 2</text><text class="d-muted" x="157" y="221" text-anchor="middle">one per server</text>
+<rect class="d-box" x="64" y="254" width="186" height="44" rx="8"/>
+<text class="d-strong" x="157" y="272" text-anchor="middle">MCP client 3</text><text class="d-muted" x="157" y="289" text-anchor="middle">one per server</text>
+<line class="d-line" x1="252" y1="140" x2="478" y2="140" marker-end="url(#mc-arrow)"/>
+<text class="d-text" x="365" y="130" text-anchor="middle">stdio</text>
+<line class="d-line" x1="252" y1="208" x2="478" y2="208" marker-end="url(#mc-arrow)"/>
+<text class="d-text" x="365" y="198" text-anchor="middle">stdio</text>
+<line class="d-line" x1="252" y1="276" x2="478" y2="276" marker-end="url(#mc-arrow)"/>
+<text class="d-text" x="365" y="266" text-anchor="middle">Streamable HTTP</text>
+<rect class="d-box" x="480" y="118" width="270" height="44" rx="8"/>
+<text class="d-strong" x="615" y="136" text-anchor="middle">Server: files and Git</text><text class="d-muted" x="615" y="153" text-anchor="middle">local process, your privileges</text>
+<rect class="d-box" x="480" y="186" width="270" height="44" rx="8"/>
+<text class="d-strong" x="615" y="204" text-anchor="middle">Server: database</text><text class="d-muted" x="615" y="221" text-anchor="middle">local process, your privileges</text>
+<rect class="d-box" x="480" y="254" width="270" height="44" rx="8"/>
+<text class="d-strong" x="615" y="272" text-anchor="middle">Server: SaaS API</text><text class="d-muted" x="615" y="289" text-anchor="middle">remote, needs authorization</text>
+<text class="d-accent" x="615" y="60" text-anchor="middle">Each server exposes</text>
+<text class="d-text" x="615" y="82" text-anchor="middle">tools, resources, prompts</text>
+</svg>

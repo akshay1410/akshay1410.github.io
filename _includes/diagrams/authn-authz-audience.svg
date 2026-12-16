@@ -1,0 +1,19 @@
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="aa-title aa-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="aa-title">Authentication, authorisation and audience</title>
+<desc id="aa-desc">Three checks sit behind every tool call. Authentication asks who this is and is answered by login and a signed token, but for an agent it proves the person, not the agent. Authorisation asks what they may do and is answered by scopes, roles and policy, but broad scopes let an agent do more than the task needs. Audience asks which service the token is for, and a token accepted anywhere can be replayed anywhere.</desc>
+<text class="d-muted" x="24" y="20">Check</text>
+<text class="d-muted" x="250" y="20">Answered by</text>
+<text class="d-muted" x="510" y="20">Where it goes wrong for agents</text>
+<rect class="d-lane" x="5" y="30" width="750" height="88" rx="8"/>
+<text class="d-strong" x="24" y="62">Authentication</text><text class="d-muted" x="24" y="84">Who is this?</text>
+<text class="d-text" x="250" y="62">Login at the identity provider,</text><text class="d-text" x="250" y="82">then a signed token</text>
+<text class="d-text" x="510" y="62">Proves the person, not which</text><text class="d-text" x="510" y="82">agent is using the token</text>
+<rect class="d-lane" x="5" y="128" width="750" height="88" rx="8"/>
+<text class="d-strong" x="24" y="160">Authorisation</text><text class="d-muted" x="24" y="182">What may they do?</text>
+<text class="d-text" x="250" y="160">Scopes, roles and policy,</text><text class="d-text" x="250" y="180">evaluated at the service</text>
+<text class="d-text" x="510" y="160">Broad scopes let an agent do</text><text class="d-text" x="510" y="180">more than the task needs</text>
+<rect class="d-box-accent" x="5" y="226" width="750" height="88" rx="8"/>
+<text class="d-strong" x="24" y="258">Audience</text><text class="d-muted" x="24" y="280">Which service is this for?</text>
+<text class="d-text" x="250" y="258">The receiving service checks</text><text class="d-text" x="250" y="278">the token names it</text>
+<text class="d-text" x="510" y="258">A token accepted anywhere can</text><text class="d-text" x="510" y="278">be replayed anywhere</text>
+</svg>

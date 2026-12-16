@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="mw-title mw-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="mw-title">Model call, workflow and agent compared</title>
+<desc id="mw-desc">A model call returns text and cannot act. A workflow follows a path your code fixed in advance and can act through steps you wrote. An agent lets the model choose the next step, so it can act and the path varies per run.</desc>
+<text class="d-muted" x="24" y="20">System</text>
+<text class="d-muted" x="190" y="20">Who decides the next step</text>
+<text class="d-muted" x="520" y="20">What it can do</text>
+<rect class="d-lane" x="5" y="32" width="750" height="76" rx="8"/>
+<text class="d-strong" x="24" y="68">Model call</text>
+<text class="d-text" x="190" y="68">Nobody. One request, one answer</text>
+<text class="d-text" x="520" y="68">Returns text only</text>
+<rect class="d-lane" x="5" y="118" width="750" height="76" rx="8"/>
+<text class="d-strong" x="24" y="154">Workflow</text>
+<text class="d-text" x="190" y="154">Your code. The path is fixed in advance</text>
+<text class="d-text" x="520" y="154">Acts through steps you wrote</text>
+<rect class="d-box-accent" x="5" y="204" width="750" height="76" rx="8"/>
+<text class="d-strong" x="24" y="240">Agent</text>
+<text class="d-text" x="190" y="240">The model. It picks tools and when to stop</text>
+<text class="d-text" x="520" y="240">Acts, and the path varies per run</text>
+<text class="d-muted" x="380" y="312" text-anchor="middle">Risk starts where a system can act, and grows as the path stops being fixed in advance.</text>
+</svg>

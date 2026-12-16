@@ -11,8 +11,8 @@ layout: default
       This is where I write the reasoning down.
     </p>
     <div class="actions">
-      <a class="btn btn-primary" href="{{ '/writing/' | relative_url }}">Read the articles</a>
-      <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">The framework</a>
+      <a class="btn btn-primary" href="{{ '/start/' | relative_url }}">Start here</a>
+      <a class="btn btn-secondary" href="{{ '/writing/' | relative_url }}">Read the articles</a>
     </div>
   </div>
   <figure class="hero-figure">
@@ -21,22 +21,39 @@ layout: default
   </figure>
 </section>
 
+{% assign foundations = site.posts | where: "series", "foundations" | sort: "series_order" %}
+{% if foundations.size > 0 %}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Foundations</h2>
+    <a href="{{ '/start/' | relative_url }}">Reading path &rarr;</a>
+  </div>
+  <p class="muted">{{ site.data.series.foundations.description }}</p>
+  <ol class="start-list compact">
+    {% for post in foundations %}
+    <li><a class="start-title" href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
 <section class="wrap section">
   <div class="section-head">
     <h2>Articles</h2>
     <a href="{{ '/writing/' | relative_url }}">All articles &rarr;</a>
   </div>
 
-  {% if site.posts.size > 0 %}
-    {% assign lead = site.posts | first %}
+  {% assign latest = site.posts | where_exp: "p", "p.series == nil" %}
+  {% if latest.size > 0 %}
+    {% assign lead = latest | first %}
     <article class="feature">
       <p class="meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%-d %B %Y" }}</time></p>
       <h3><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h3>
       {% if lead.summary %}<p>{{ lead.summary }}</p>{% endif %}
     </article>
-    {% if site.posts.size > 1 %}
+    {% if latest.size > 1 %}
     <ul class="post-list">
-      {% for post in site.posts offset:1 limit:4 %}
+      {% for post in latest offset:1 limit:4 %}
       <li class="post-item">
         <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
         <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>

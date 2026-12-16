@@ -1,0 +1,20 @@
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="gl-title gl-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="gl-title">Three layers of AI governance</title>
+<desc id="gl-desc">Organisational decisions sit on top, standards and law in the middle, and technical controls at the bottom. Agents put the most pressure on the technical layer because a rule on paper only holds if a system enforces it.</desc>
+<rect class="d-lane" x="5" y="5" width="750" height="86" rx="8"/>
+<text class="d-strong" x="24" y="34">1. Organisation</text>
+<text class="d-muted" x="24" y="58">Policy, roles, risk appetite, approval of use cases, accountability</text>
+<text class="d-muted" x="520" y="34">Owner</text>
+<text class="d-text" x="520" y="56">Leadership, risk, legal</text>
+<rect class="d-lane" x="5" y="101" width="750" height="86" rx="8"/>
+<text class="d-strong" x="24" y="130">2. Standards and law</text>
+<text class="d-muted" x="24" y="154">NIST AI RMF, ISO/IEC 42001, EU AI Act: what must be shown, and to whom</text>
+<text class="d-muted" x="520" y="130">Owner</text>
+<text class="d-text" x="520" y="152">Compliance and assurance</text>
+<rect class="d-box-accent" x="5" y="197" width="750" height="86" rx="8"/>
+<text class="d-strong" x="24" y="226">3. Technical controls</text>
+<text class="d-muted" x="24" y="250">Identity, authorisation, limits, logging, testing, human approval</text>
+<text class="d-muted" x="520" y="226">Owner</text>
+<text class="d-text" x="520" y="248">Engineering and security</text>
+<text class="d-accent" x="380" y="312" text-anchor="middle">A rule on paper only holds if a system enforces it. Agents test layer 3 hardest.</text>
+</svg>

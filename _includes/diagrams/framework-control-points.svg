@@ -1,0 +1,36 @@
+<svg viewBox="0 0 760 190" role="img" aria-labelledby="fc-title fc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fc-title">Where frameworks let you intervene</title>
+<desc id="fc-desc">An agent run has five stages: input, model call, tool call, tool result and final output. Frameworks let you check the input, approve or block the tool call before it runs, check or redact the tool result, and check the final output. The model's own choice of next step is not a control point.</desc>
+<defs>
+<marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker>
+</defs>
+<rect class="d-box" x="5" y="14" width="132" height="48" rx="8"/>
+<text class="d-strong" x="71" y="44" text-anchor="middle">Input</text>
+<rect class="d-box" x="162" y="14" width="132" height="48" rx="8"/>
+<text class="d-strong" x="228" y="44" text-anchor="middle">Model call</text>
+<rect class="d-box-accent" x="319" y="14" width="132" height="48" rx="8"/>
+<text class="d-strong" x="385" y="44" text-anchor="middle">Tool call</text>
+<rect class="d-box" x="476" y="14" width="132" height="48" rx="8"/>
+<text class="d-strong" x="542" y="44" text-anchor="middle">Tool result</text>
+<rect class="d-box" x="633" y="14" width="122" height="48" rx="8"/>
+<text class="d-strong" x="694" y="44" text-anchor="middle">Final output</text>
+<line class="d-line" x1="139" y1="38" x2="160" y2="38" marker-end="url(#fc-arrow)"/>
+<line class="d-line" x1="296" y1="38" x2="317" y2="38" marker-end="url(#fc-arrow)"/>
+<line class="d-line" x1="453" y1="38" x2="474" y2="38" marker-end="url(#fc-arrow)"/>
+<line class="d-line" x1="610" y1="38" x2="631" y2="38" marker-end="url(#fc-arrow)"/>
+<text class="d-text" x="71" y="94" text-anchor="middle">Check the</text>
+<text class="d-text" x="71" y="112" text-anchor="middle">request</text>
+<text class="d-muted" x="228" y="94" text-anchor="middle">Model picks the</text>
+<text class="d-muted" x="228" y="112" text-anchor="middle">next step. Not a</text>
+<text class="d-muted" x="228" y="130" text-anchor="middle">control point</text>
+<text class="d-accent" x="385" y="94" text-anchor="middle">Approve, edit</text>
+<text class="d-accent" x="385" y="112" text-anchor="middle">or deny before</text>
+<text class="d-accent" x="385" y="130" text-anchor="middle">it runs</text>
+<text class="d-text" x="542" y="94" text-anchor="middle">Check or redact</text>
+<text class="d-text" x="542" y="112" text-anchor="middle">what goes back</text>
+<text class="d-text" x="542" y="130" text-anchor="middle">to the model</text>
+<text class="d-text" x="694" y="94" text-anchor="middle">Check the answer</text>
+<text class="d-text" x="694" y="112" text-anchor="middle">before the user</text>
+<text class="d-text" x="694" y="130" text-anchor="middle">sees it</text>
+<text class="d-muted" x="380" y="172" text-anchor="middle">Model call, tool call and tool result repeat in a loop until the agent finishes.</text>
+</svg>

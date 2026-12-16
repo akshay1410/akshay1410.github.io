@@ -1,3 +1,6 @@
+- slug: foundations
+  title: Foundations
+  description: How models, agents, tools and MCP work, and where governance controls sit. The place to start.
 - slug: agent-governance
   title: Agent governance
   description: Delegation, least privilege and human oversight for autonomous agents.

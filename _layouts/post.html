@@ -13,6 +13,11 @@ body_class: is-post
         <span aria-hidden="true">&middot;</span> {{ minutes }} min read
         {% assign gc = site.goatcounter | strip %}{% if gc.size > 0 %}<span class="views" id="views" hidden><span aria-hidden="true">&middot;</span> <span id="views-count"></span></span>{% endif %}
       </p>
+      {% if page.series %}
+      {% assign series_info = site.data.series[page.series] %}
+      {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+      <p class="series-label"><a href="{{ '/start/' | relative_url }}">{{ series_info.title }}</a> &middot; Part {{ page.series_order }} of {{ series_posts.size }}</p>
+      {% endif %}
       <h1>{{ page.title }}</h1>
       {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
       {% if page.topics %}
@@ -45,6 +50,16 @@ body_class: is-post
         <a class="btn btn-secondary" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ page.url | absolute_url | uri_escape }}">Email</a>
         <a class="btn btn-secondary" href="{{ site.linkedin_url }}" rel="noopener">Follow {{ site.author.name }}</a>
       </div>
+
+      {% if page.series %}
+      {% assign idx = page.series_order | minus: 1 %}
+      {% assign prev_idx = idx | minus: 1 %}
+      {% assign next_idx = idx | plus: 1 %}
+      <nav class="series-nav" aria-label="{{ series_info.title }} series">
+        {% if idx > 0 %}{% assign prev_post = series_posts[prev_idx] %}<a class="series-prev" href="{{ prev_post.url | relative_url }}"><span>Previous</span>{{ prev_post.title }}</a>{% else %}<span></span>{% endif %}
+        {% if next_idx < series_posts.size %}{% assign next_post = series_posts[next_idx] %}<a class="series-next" href="{{ next_post.url | relative_url }}"><span>Next</span>{{ next_post.title }}</a>{% endif %}
+      </nav>
+      {% endif %}
 
       {% include comments.html %}
 

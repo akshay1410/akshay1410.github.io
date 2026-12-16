@@ -1,0 +1,38 @@
+<svg viewBox="0 0 760 450" role="img" aria-labelledby="tc-title tc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="tc-title">How an agent calls a tool</title>
+<desc id="tc-desc">The user gives a task to the application. The application sends the prompt, history and tool list to the model. The model replies with a request to call a tool. The application's own code decides whether to run it, runs the tool, adds the result to the history, and asks the model again. The loop repeats until the model gives a final answer.</desc>
+<defs>
+<marker id="tc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="d-head"/></marker>
+</defs>
+<rect class="d-lane" x="190" y="112" width="560" height="262" rx="8"/>
+<text class="d-muted" x="740" y="367" text-anchor="end">Repeats until the model answers, or a limit is reached</text>
+<line class="d-life" x1="70" y1="56" x2="70" y2="440"/>
+<line class="d-life" x1="250" y1="56" x2="250" y2="440"/>
+<line class="d-life" x1="470" y1="56" x2="470" y2="440"/>
+<line class="d-life" x1="670" y1="56" x2="670" y2="440"/>
+<rect class="d-box" x="5" y="10" width="130" height="46" rx="8"/>
+<text class="d-strong" x="70" y="31" text-anchor="middle">User</text><text class="d-muted" x="70" y="47" text-anchor="middle">gives the task</text>
+<rect class="d-box-accent" x="185" y="10" width="130" height="46" rx="8"/>
+<text class="d-strong" x="250" y="31" text-anchor="middle">Your app</text><text class="d-muted" x="250" y="47" text-anchor="middle">the agent loop</text>
+<rect class="d-box" x="405" y="10" width="130" height="46" rx="8"/>
+<text class="d-strong" x="470" y="31" text-anchor="middle">Model</text><text class="d-muted" x="470" y="47" text-anchor="middle">chooses the step</text>
+<rect class="d-box" x="605" y="10" width="130" height="46" rx="8"/>
+<text class="d-strong" x="670" y="31" text-anchor="middle">Tool</text><text class="d-muted" x="670" y="47" text-anchor="middle">does the work</text>
+<line class="d-line" x1="74" y1="96" x2="246" y2="96" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="84" y="88">1  Task</text>
+<line class="d-line" x1="254" y1="140" x2="466" y2="140" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="132">2  Prompt, history, tool list</text>
+<line class="d-line-dash" x1="466" y1="185" x2="254" y2="185" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="177">3  Wants tool X with args Y</text>
+<text class="d-accent" x="264" y="209">Your code decides here</text>
+<line class="d-line" x1="254" y1="245" x2="666" y2="245" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="237">4  Runs the tool with args Y</text>
+<line class="d-line-dash" x1="666" y1="285" x2="254" y2="285" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="277">5  Result</text>
+<line class="d-line" x1="254" y1="325" x2="466" y2="325" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="317">6  Result added to history</text>
+<line class="d-line-dash" x1="466" y1="360" x2="254" y2="360" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="264" y="352">7  Next tool call, or answer</text>
+<line class="d-line-dash" x1="246" y1="410" x2="74" y2="410" marker-end="url(#tc-arrow)"/>
+<text class="d-text" x="84" y="402">8  Final answer</text>
+</svg>

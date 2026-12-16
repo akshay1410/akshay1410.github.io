@@ -1,0 +1,27 @@
+<svg viewBox="0 0 760 350" role="img" aria-labelledby="cm-title cm-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="cm-title">Five controls on the path of a tool call</title>
+<desc id="cm-desc">Identity answers who is acting. Authorisation answers whether this call may run with these arguments. Human approval answers whether a person must confirm. Containment limits what the agent can reach if it misbehaves. Evidence records what happened and for whom.</desc>
+<text class="d-muted" x="24" y="18">Control</text>
+<text class="d-muted" x="190" y="18">The question it answers</text>
+<text class="d-muted" x="520" y="18">Where it usually sits</text>
+<rect class="d-box-accent" x="5" y="28" width="750" height="56" rx="8"/>
+<text class="d-strong" x="24" y="62">1  Identity</text>
+<text class="d-text" x="190" y="52">Who is acting?</text><text class="d-muted" x="190" y="72">Person, agent and service, each proven</text>
+<text class="d-text" x="520" y="62">Identity provider, signed tokens</text>
+<rect class="d-lane" x="5" y="92" width="750" height="56" rx="8"/>
+<text class="d-strong" x="24" y="126">2  Authorisation</text>
+<text class="d-text" x="190" y="116">May this call run with these arguments?</text><text class="d-muted" x="190" y="136">Decided outside the model</text>
+<text class="d-text" x="520" y="126">Gateway, MCP server, policy engine</text>
+<rect class="d-lane" x="5" y="156" width="750" height="56" rx="8"/>
+<text class="d-strong" x="24" y="190">3  Human approval</text>
+<text class="d-text" x="190" y="180">Must a person confirm?</text><text class="d-muted" x="190" y="200">For actions that are hard to undo</text>
+<text class="d-text" x="520" y="190">Agent runtime, approval step</text>
+<rect class="d-lane" x="5" y="220" width="750" height="56" rx="8"/>
+<text class="d-strong" x="24" y="254">4  Containment</text>
+<text class="d-text" x="190" y="244">What can it reach if it misbehaves?</text><text class="d-muted" x="190" y="264">Narrow scopes, sandbox, network limits</text>
+<text class="d-text" x="520" y="254">Runtime, platform, network</text>
+<rect class="d-box-accent" x="5" y="284" width="750" height="56" rx="8"/>
+<text class="d-strong" x="24" y="318">5  Evidence</text>
+<text class="d-text" x="190" y="308">What happened, and for whom?</text><text class="d-muted" x="190" y="328">Enough to reconstruct and defend an outcome</text>
+<text class="d-text" x="520" y="318">Logs, traces, audit store</text>
+</svg>
