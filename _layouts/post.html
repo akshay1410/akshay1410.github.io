@@ -61,6 +61,8 @@ body_class: is-post
       </nav>
       {% endif %}
 
+      {% include subscribe.html %}
+
       {% include comments.html %}
 
       {% assign first_topic = page.topics | first %}

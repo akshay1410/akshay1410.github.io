@@ -34,6 +34,10 @@ giscus:
   category: Announcements
   category_id: ""
 
+# Email subscriptions via Buttondown (free tier). Put your Buttondown username here, e.g. "akshay1410".
+# Empty hides the subscribe form everywhere.
+buttondown: ""
+
 nav:
   - title: Start here
     url: /start/

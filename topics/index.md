@@ -12,8 +12,9 @@ permalink: /topics/
   {% for t in site.data.topics %}
   <section class="topic" id="{{ t.slug }}">
     <h2>{{ t.title }}</h2>
-    <p>{{ t.description }}</p>
     {% assign tposts = site.posts | where_exp: "p", "p.topics contains t.slug" %}
+    <p class="meta">{{ tposts.size }} article{% if tposts.size != 1 %}s{% endif %}</p>
+    <p>{{ t.description }}</p>
     {% if tposts.size > 0 %}
       <ul class="post-list compact">
         {% for p in tposts %}

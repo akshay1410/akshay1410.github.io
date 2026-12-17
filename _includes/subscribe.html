@@ -1,0 +1,12 @@
+{% if site.buttondown != blank %}
+<section class="subscribe" aria-labelledby="subscribe-title">
+  <h2 id="subscribe-title">Get new articles by email</h2>
+  <p>One message when a new article is published. No tracking beyond the provider's own, and one click to leave. You can also use the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/{{ site.buttondown }}', 'popupwindow')">
+    <label class="sr-only" for="subscribe-email">Email address</label>
+    <input id="subscribe-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" value="1" name="embed">
+    <button class="btn btn-primary" type="submit">Subscribe</button>
+  </form>
+</section>
+{% endif %}

@@ -24,6 +24,29 @@ layout: default
   </figure>
 </section>
 
+<section class="wrap section" aria-labelledby="start-with">
+  <div class="section-head">
+    <h2 id="start-with">Start with</h2>
+  </div>
+  <ol class="card-grid start-three">
+    <li class="card">
+      <span class="card-num">If you are new to this</span>
+      <a class="card-title" href="{% post_url 2026-12-16-what-ai-governance-covers %}">What AI governance covers</a>
+      <span class="card-sum">The three layers, the main reference documents, and what changes when a system can act.</span>
+    </li>
+    <li class="card">
+      <span class="card-num">If you build or run agents</span>
+      <a class="card-title" href="{% post_url 2026-12-16-the-control-map %}">The control map</a>
+      <span class="card-sum">Five controls on the path of a tool call, and a checklist to run on any agent.</span>
+    </li>
+    <li class="card">
+      <span class="card-num">If you want the reference</span>
+      <a class="card-title" href="{{ '/framework/' | relative_url }}">The framework</a>
+      <span class="card-sum">What to build, where it lives, how it fails and how to test it, with a worked example.</span>
+    </li>
+  </ol>
+</section>
+
 {% assign foundations = site.posts | where: "series", "foundations" | sort: "series_order" %}
 {% if foundations.size > 0 %}
 <section class="wrap section">
@@ -109,3 +132,8 @@ layout: default
     <a class="btn btn-secondary" href="{{ '/framework/' | relative_url }}">Read the framework</a>
   </div>
 </section>
+
+
+<div class="wrap">
+  {% include subscribe.html %}
+</div>

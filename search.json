@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+{% for p in site.posts %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"Article","s":{{ p.summary | default: '' | jsonify }},"x":{{ p.content | strip_html | normalize_whitespace | truncate: 2400 | jsonify }}},
+{% endfor %}
+{"t":"Framework: five controls for governing agents","u":{{ '/framework/' | relative_url | jsonify }},"k":"Framework","s":"What to build, where it lives, how it fails and how to test it, with a worked example and a maturity scale.","x":"controls identity authorisation approval containment evidence NIST AI RMF ISO 42001 EU AI Act OWASP MITRE ATLAS MAESTRO SAIF"},
+{"t":"Identity: who is acting, and on whose behalf?","u":{{ '/framework/#identity' | relative_url | jsonify }},"k":"Framework","s":"Control 1 of 5.","x":"user agent service application token delegation on-behalf-of"},
+{"t":"Authorisation: may this call run?","u":{{ '/framework/#authorisation' | relative_url | jsonify }},"k":"Framework","s":"Control 2 of 5.","x":"policy tool arguments least privilege scopes gateway"},
+{"t":"Human approval: must a person confirm this?","u":{{ '/framework/#approval' | relative_url | jsonify }},"k":"Framework","s":"Control 3 of 5.","x":"approval confirmation human in the loop consent"},
+{"t":"Containment: what can it reach if it misbehaves?","u":{{ '/framework/#containment' | relative_url | jsonify }},"k":"Framework","s":"Control 4 of 5.","x":"sandbox network egress blast radius limits budget"},
+{"t":"Evidence: what happened, and for whom?","u":{{ '/framework/#evidence' | relative_url | jsonify }},"k":"Framework","s":"Control 5 of 5.","x":"audit log trace record retention"},
+{"t":"A maturity scale for agent governance","u":{{ '/framework/#maturity' | relative_url | jsonify }},"k":"Framework","s":"Where a deployment sits, from ad hoc to measured.","x":"maturity levels assessment"},
+{"t":"Frameworks and standards","u":{{ '/framework/#frameworks' | relative_url | jsonify }},"k":"Framework","s":"How the framework relates to published guidance.","x":"NIST AI RMF ISO IEC 42001 EU AI Act OWASP MITRE ATLAS MAESTRO Google SAIF"},
+{"t":"Start here","u":{{ '/start/' | relative_url | jsonify }},"k":"Page","s":"A reading path from what a language model is to the controls that matter.","x":"foundations reading path"},
+{"t":"Articles","u":{{ '/writing/' | relative_url | jsonify }},"k":"Page","s":"All articles, searchable by topic.","x":""},
+{"t":"Topics","u":{{ '/topics/' | relative_url | jsonify }},"k":"Page","s":"The problems I work on and write about.","x":""},
+{"t":"About","u":{{ '/about/' | relative_url | jsonify }},"k":"Page","s":"Who I am, what I specialise in and how this site works.","x":"disclosures colophon sources corrections"}
+]

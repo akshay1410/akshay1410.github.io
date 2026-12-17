@@ -2,6 +2,7 @@
 layout: default
 title: Framework
 permalink: /framework/
+last_reviewed: 2026-12-17
 description: Five controls for governing AI agents and MCP tool access, what to build for each, how each one fails and how to test it, and how they relate to NIST AI RMF, ISO/IEC 42001, the EU AI Act, OWASP, MITRE ATLAS, MAESTRO and Google SAIF.
 ---
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -11,6 +12,7 @@ description: Five controls for governing AI agents and MCP tool access, what to 
 <header class="post-head">
   <h1>A framework for governing agents</h1>
   <p class="lede">Five controls on the path of every tool call. For each one: the question it answers, what to build, where it lives, how it fails and how to test it. Then how it relates to the published frameworks and standards.</p>
+  <p class="meta framework-reviewed">Last reviewed <time datetime="{{ page.last_reviewed | date: '%Y-%m-%d' }}">{{ page.last_reviewed | date: "%-d %B %Y" }}</time>. Revised as the standards change.</p>
 </header>
 
 <div class="prose post-col" id="post-body" markdown="1">

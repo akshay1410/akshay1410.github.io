@@ -1,0 +1,22 @@
+---
+layout: null
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Written by {{ site.author.name }}, {{ site.author.role }}. Every claim cites a primary source. Opinions are the author's own.
+
+## Start
+
+- [Start here]({{ '/start/' | absolute_url }}): reading path from first principles to the control map
+- [Framework]({{ '/framework/' | absolute_url }}): five controls for governing agents and MCP tool access, with how each fails and how to test it
+- [Topics]({{ '/topics/' | absolute_url }})
+
+## Articles
+{% for p in site.posts %}
+- [{{ p.title }}]({{ p.url | absolute_url }}){% if p.summary %}: {{ p.summary | strip_newlines }}{% endif %}{% endfor %}
+
+## Feed
+
+- [RSS]({{ '/feed.xml' | absolute_url }})

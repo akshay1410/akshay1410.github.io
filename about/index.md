@@ -59,6 +59,16 @@ permalink: /about/
       <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
     </ul>
 
+    <h2>How this site works</h2>
+    <ul>
+      <li><strong>Sourcing.</strong> Claims about standards, specifications and products link to the primary document. Where I could not verify something, I leave it out or say so.</li>
+      <li><strong>Status.</strong> The framework and the articles are working views, not settled doctrine. Each says what is established and what is a draft.</li>
+      <li><strong>Views.</strong> Opinions here are my own. Nothing here describes the internal systems, plans or policies of any employer.</li>
+      <li><strong>Corrections.</strong> If something is wrong, tell me on <a href="{{ site.linkedin_url }}">LinkedIn</a> or in a <a href="{{ site.github_url }}/akshay1410.github.io/issues">GitHub issue</a>, and I will fix it and note the change.</li>
+      <li><strong>Measurement.</strong> Page views are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, which sets no cookies and does not track individuals.</li>
+      <li><strong>Machine-readable.</strong> A plain-text index for language models is at <a href="{{ '/llms.txt' | relative_url }}">/llms.txt</a>.</li>
+    </ul>
+
     <p class="muted small">Opinions here are my own and do not represent any employer.</p>
   </div>
 </div>
