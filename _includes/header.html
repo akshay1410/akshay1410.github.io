@@ -8,8 +8,8 @@
       <nav class="nav" id="site-nav" aria-label="Primary">
         {% for item in site.nav %}
           {% assign current = '' %}
-          {% if page.url contains item.url %}{% assign current = ' aria-current="page"' %}{% endif %}
-          <a href="{{ item.url | relative_url }}"{{ current }}>{{ item.title }}</a>
+          {% unless item.external %}{% if page.url contains item.url %}{% assign current = ' aria-current="page"' %}{% endif %}{% endunless %}
+          {% if item.external %}<a href="{{ item.url }}" rel="noopener">{{ item.title }}</a>{% else %}<a href="{{ item.url | relative_url }}"{{ current }}>{{ item.title }}</a>{% endif %}
         {% endfor %}
       </nav>
       <button class="search-toggle" id="search-toggle" type="button" aria-label="Search" aria-haspopup="dialog">

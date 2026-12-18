@@ -16,7 +16,7 @@
     <div>
       <p class="footer-head">Site</p>
       <ul>
-        {% for item in site.nav %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+        {% for item in site.nav %}<li>{% if item.external %}<a href="{{ item.url }}" rel="noopener">{{ item.title }}</a>{% else %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endif %}</li>{% endfor %}
       </ul>
     </div>
   </div>

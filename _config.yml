@@ -47,6 +47,9 @@ nav:
     url: /topics/
   - title: Framework
     url: /framework/
+  - title: Check tool
+    url: https://agentgovern.org/
+    external: true
   - title: About
     url: /about/
 
